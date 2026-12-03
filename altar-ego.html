@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altar Ego — Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --ae-rose: #c4607a;
+    --ae-gold: #b8894a;
+    --ae-rose-l: #f7e4ea;
+    --ae-gold-l: #f5ead4;
+    --ae-rose-d: #8c3f54;
+    --ae-gold-d: #7a5a28;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 3rem; max-width: 1080px; margin: 0 auto;
+  }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  /* ── PROJECT HERO ── */
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; font-weight: 500;
+    color: var(--light); letter-spacing: .1em;
+    margin-bottom: 1rem;
+  }
+  .proj-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; line-height: 1.2;
+    margin-bottom: 1rem; letter-spacing: -.02em;
+  }
+  .proj-subtitle {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--mid); line-height: 1.7; margin-bottom: 2rem;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag {
+    background: var(--ae-gold-l); color: var(--ae-gold-d);
+    font-size: .7rem; font-weight: 600;
+    padding: .35rem .85rem; border-radius: 100px; letter-spacing: .03em;
+  }
+  .proj-cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--ae-rose); color: #fff;
+    padding: .85rem 1.75rem; border-radius: 10px;
+    text-decoration: none; font-size: .85rem; font-weight: 500;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .proj-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196,96,122,.3);
+  }
+
+  /* ── EMAIL CTA ── */
+  .proj-email-cta {
+    font-size: 1rem; font-weight: 300; color: var(--mid);
+  }
+  .proj-email-cta a {
+    color: var(--ae-rose); font-weight: 500; text-decoration: none;
+  }
+  .proj-email-cta a:hover { text-decoration: underline; }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    margin: 2.5rem 0 4rem;
+    background: linear-gradient(135deg, #f7e4ea 0%, #f5ead4 100%);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .email-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+  }
+  .email-icon .icon-wrap {
+    width: 72px; height: 72px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,.12);
+  }
+  .email-icon .icon-wrap.rose { background: linear-gradient(135deg, #c4607a, #d9849a); }
+  .email-icon .icon-wrap.gold { background: linear-gradient(135deg, #b8894a, #cfaa72); }
+  .email-icon .icon-label {
+    font-size: .72rem; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--mid);
+  }
+  .flow-arrow {
+    font-size: 1.4rem; color: var(--light); margin-top: -1.5rem;
+  }
+  .hero-badge {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,.85); border: 1px solid var(--border);
+    border-radius: 100px; padding: .35rem 1rem;
+    font-size: .7rem; font-weight: 600; color: var(--ae-rose);
+    letter-spacing: .04em; white-space: nowrap;
+  }
+
+  /* ── VIDEO ── */
+  .video-wrap {
+    margin: 0 0 4rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,.12);
+    border: 1px solid var(--border);
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* ── CONTENT ── */
+  .content-section { margin-bottom: 4rem; }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ae-rose); margin-bottom: 1.25rem;
+  }
+  .sec-heading {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem; font-weight: 600;
+    margin-bottom: 1.25rem; line-height: 1.35;
+  }
+  .content-p {
+    font-size: .95rem; color: var(--mid);
+    line-height: 1.75; margin-bottom: 1.25rem;
+    font-weight: 300;
+  }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+
+  /* ── EXPERTISE LIST ── */
+  .expertise-list {
+    list-style: none;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .expertise-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+  .expertise-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; font-weight: 700;
+    color: var(--ae-rose);
+    background: var(--ae-rose-l);
+    border-radius: 6px;
+    padding: .25rem .5rem;
+    min-width: 2rem;
+    text-align: center;
+    margin-top: .1rem;
+  }
+  .expertise-text strong {
+    display: block;
+    font-size: .9rem; font-weight: 600;
+    color: var(--ink); margin-bottom: .35rem;
+  }
+  .expertise-text span {
+    font-size: .85rem; color: var(--mid);
+    line-height: 1.65; font-weight: 300;
+  }
+
+  /* ── EVAL STATS ── */
+  .eval-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin: 1.5rem 0 1.5rem;
+  }
+  .eval-stat {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+  }
+  .eval-stat-num {
+    font-family: 'Lora', serif;
+    font-size: 2rem; font-weight: 700;
+    line-height: 1; margin-bottom: .5rem;
+  }
+  .eval-stat-num.rose { color: var(--ae-rose); }
+  .eval-stat-num.gold { color: var(--ae-gold); }
+  .eval-stat-label {
+    font-size: .78rem; color: var(--mid);
+    font-weight: 300; line-height: 1.5;
+  }
+
+  /* ── BACKEND PILLS ── */
+  .stack-row {
+    display: flex; flex-wrap: wrap; gap: .75rem;
+    margin-top: 1.25rem;
+  }
+  .stack-pill {
+    display: flex; align-items: center; gap: .5rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .65rem 1rem;
+    font-size: .8rem; font-weight: 500;
+    color: var(--ink);
+  }
+  .stack-pill .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+  }
+  .stack-pill .dot.rose { background: var(--ae-rose); }
+  .stack-pill .dot.gold { background: var(--ae-gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2.5rem 0; margin-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .ft-l { font-size: .8rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .8rem; color: var(--light); text-decoration: none; transition: color .15s; }
+  .ft-r a:hover { color: var(--ink); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+  .d4 { animation-delay: .4s; }
+  .d5 { animation-delay: .5s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .eval-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .ft-r { flex-wrap: wrap; justify-content: center; }
+    .hero-visual { gap: 1.5rem; padding: 2rem 1rem 2.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- PROJECT HERO -->
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 01</div>
+    <h1 class="proj-title">Altar Ego</h1>
+    <p class="proj-subtitle">A Wedding Vendor Selection Agent that helps couples evaluate and compare vendor quotes — staying on budget without sacrificing what matters most (or driving yourself insane).</p>
+    <div class="proj-tags">
+      <span class="proj-tag">Google Apps Script</span>
+      <span class="proj-tag">Claude API</span>
+      <span class="proj-tag">Prompt Design</span>
+      <span class="proj-tag">LLM Evals</span>
+      <span class="proj-tag">Google Sheets</span>
+    </div>
+    <p class="proj-email-cta">Just email <a href="mailto:altarego.ai@gmail.com">altarego.ai@gmail.com</a> to get started!</p>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="video-wrap fade d2">
+    <iframe
+      src="https://www.youtube.com/embed/EZ3kvn2nOSw"
+      title="Altar Ego demo"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- CONTEXT -->
+  <div class="content-section fade d2">
+    <div class="sec-label">Context</div>
+    <h2 class="sec-heading">The problem with vendor quotes</h2>
+    <p class="content-p">I am currently planning a wedding, and have found the process to be really exhausting. It frequently requires reading many vendor quotes, trying to put them in like terms, comparing them to our budget, and making tradeoffs based on the kind of value they offer.</p>
+    <p class="content-p"><strong>After a brief set up process, users can forward vendor quotes to altarego.ai@gmail.com, and Altar Ego will respond with a recommendation grounded in their priorities and budget</strong>, including a normalized cost comparison (per-hour, per-guest, VAT-adjusted). The agent maintains a living budget tracker in Google Sheets, so every new quote is analyzed in context.</p>
+  </div>
+
+  <!-- BACKEND -->
+  <div class="content-section fade d3">
+    <div class="sec-label">The Backend</div>
+    <h2 class="sec-heading">Free-tier infrastructure, real results</h2>
+    <p class="content-p">Google Apps Script (serverless) polling Gmail every 5 minutes, Claude Sonnet for analysis, Google Sheets as database. <strong>The entire stack runs on free-tier infrastructure + marginal cost of the API calls.</strong></p>
+    <div class="stack-row">
+      <div class="stack-pill"><span class="dot rose"></span>Google Apps Script</div>
+      <div class="stack-pill"><span class="dot rose"></span>Gmail polling (every 5 min)</div>
+      <div class="stack-pill"><span class="dot gold"></span>Claude Sonnet</div>
+      <div class="stack-pill"><span class="dot gold"></span>Google Sheets</div>
+    </div>
+  </div>
+
+  <!-- EXPERTISE -->
+  <div class="content-section fade d3">
+    <div class="sec-label">Expertise</div>
+    <h2 class="sec-heading">Encoding judgment into the agent</h2>
+    <p class="content-p">I encoded my expertise in Altar Ego through decision-making logic and a golden data set. The system prompt encodes specific decision-making logic based on pain points from my recent experience:</p>
+    <ul class="expertise-list">
+      <li>
+        <span class="expertise-num">01</span>
+        <div class="expertise-text">
+          <strong>Unit standardization</strong>
+          <span>Every comparison includes standard units (e.g., per-hour cost, per-guest cost, and tax-inclusive totals). The raw prices quoted are often misleading; it is difficult to compare when vendors create quotes offering different terms (e.g., durations, scope, taxes).</span>
+        </div>
+      </li>
+      <li>
+        <span class="expertise-num">02</span>
+        <div class="expertise-text">
+          <strong>Value-based recommendations</strong>
+          <span>The agent makes recommendations considering which quote offers better value within a reasonable price rather than simply returning the cheapest option. It may be worth considering a €300 upgrade that transforms the guest experience, whereas a €2,000 premium for a marginal style difference may not be.</span>
+        </div>
+      </li>
+      <li>
+        <span class="expertise-num">03</span>
+        <div class="expertise-text">
+          <strong>Budget guardrails</strong>
+          <span>Every analysis is grounded in the couple's budget tracker. When quotes come in over budget, Altar Ego discusses the tradeoffs rather than judging or rejecting outright. Altar Ego will flag missing budgets and try to supplement with market information.</span>
+        </div>
+      </li>
+      <li>
+        <span class="expertise-num">04</span>
+        <div class="expertise-text">
+          <strong>Decision-changing questions only</strong>
+          <span>Altar Ego only asks questions if it will change the answer to its recommendation. Generic questions are excluded.</span>
+        </div>
+      </li>
+      <li>
+        <span class="expertise-num">05</span>
+        <div class="expertise-text">
+          <strong>Unrealistic budget handling</strong>
+          <span>When quotes consistently exceed a category budget, the agent gently surfaces the pattern with local market context rather than lecturing.</span>
+        </div>
+      </li>
+    </ul>
+    <p class="content-p" style="margin-top:1.25rem;">I also synthesized my past interactions with our wedding planner reviewing vendors and labeled the output based on those conversations. I used this data set to train and improve the agent.</p>
+  </div>
+
+  <!-- EVAL DESIGN -->
+  <div class="content-section fade d4">
+    <div class="sec-label">Evaluation Design</div>
+    <h2 class="sec-heading">A judge-LLM framework for continuous improvement</h2>
+    <p class="content-p">I built a judge-LLM evaluation framework to systematically measure and improve the agent's output quality. First, I created an evaluation rubric based on my experience selecting vendors. Then I created a data set of 10 scenarios across 3 phases (intake/parsing, multi-vendor comparison, and edge cases) from my conversations with my wedding planner.</p>
+    <div class="eval-grid">
+      <div class="eval-stat">
+        <div class="eval-stat-num rose">10</div>
+        <div class="eval-stat-label">Eval scenarios across 3 phases</div>
+      </div>
+      <div class="eval-stat">
+        <div class="eval-stat-num gold">57%</div>
+        <div class="eval-stat-label">Starting test performance</div>
+      </div>
+      <div class="eval-stat">
+        <div class="eval-stat-num rose">78%</div>
+        <div class="eval-stat-label">After targeted prompt fixes</div>
+      </div>
+    </div>
+    <p class="content-p">The Judge LLM scores and reviews Altar Ego on these real scenarios. After receiving the results, I would adjust the system prompt, re-run all the scenarios, compare scores to the previous run, and identify the next-highest-leverage fix. So far I have implemented targeted system prompt fixes — mandatory normalization rows, value-based recs, decision-changing question filter. If this product went live, I would continue to label and incorporate new data so the Agent could improve.</p>
+  </div>
+
+  <!-- TRANSFERABILITY -->
+  <div class="content-section fade d5">
+    <div class="sec-label">Transferability</div>
+    <h2 class="sec-heading">Built to move, not just to demo</h2>
+    <p class="content-p">By building this agent into a Gmail format, the output becomes highly transferable and easily accessible. The agent successfully:</p>
+    <ul class="expertise-list">
+      <li>
+        <span class="expertise-num">✓</span>
+        <div class="expertise-text">
+          <span>Incorporates my understanding of what factors should be used to make vendor decisions in a wedding</span>
+        </div>
+      </li>
+      <li>
+        <span class="expertise-num">✓</span>
+        <div class="expertise-text">
+          <span>Addresses a key pain point in the wedding planning process</span>
+        </div>
+      </li>
+      <li>
+        <span class="expertise-num">✓</span>
+        <div class="expertise-text">
+          <span>Captures appropriate tone based on my experience</span>
+        </div>
+      </li>
+      <li>
+        <span class="expertise-num">✓</span>
+        <div class="expertise-text">
+          <span>Represents my reflections on what is important through the rubric (decision criteria and weights)</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="wrap">
+  <footer>
+    <span class="ft-l">© 2025 Katie Wood</span>
+    <div class="ft-r">
+      <a href="https://www.linkedin.com/in/katiewood2015/" target="_blank">LinkedIn ↗</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

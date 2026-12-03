@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Launchpad — AI Job Search Assistant | Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --lime: #93C572;
+    --lime-l: #d4edbc;
+    --lime-d: #5a8f3e;
+    --launch-dark: #1a1f2e;
+    --launch-gold: #d4a843;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 3rem; max-width: 1080px; margin: 0 auto;
+  }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  /* ── PROJECT HERO ── */
+  .proj-hero {
+    padding: 4rem 0 3rem;
+  }
+  .proj-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; font-weight: 500;
+    color: var(--light); letter-spacing: .1em;
+    margin-bottom: 1rem;
+  }
+  .proj-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    letter-spacing: -.02em;
+  }
+  .proj-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--mid);
+    max-width: 640px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .proj-tags {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    margin-bottom: 2.5rem;
+  }
+  .proj-tag {
+    background: var(--lime-l);
+    color: var(--lime-d);
+    font-size: .7rem; font-weight: 600;
+    padding: .35rem .85rem; border-radius: 100px;
+    letter-spacing: .03em;
+  }
+  .proj-cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--launch-dark);
+    color: #fff;
+    padding: .85rem 1.75rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: .85rem; font-weight: 500;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .proj-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,31,46,.25);
+  }
+
+  /* ── SCREENSHOT ── */
+  .screenshot-wrap {
+    margin: 2rem 0 4rem;
+  }
+  .screenshot-wrap img {
+    width: 100%; display: block;
+  }
+
+  /* ── LAPTOP MOCKUP ── */
+  .laptop-wrap {
+    max-width: 100%;
+    margin: 0 auto;
+    filter: drop-shadow(0 20px 60px rgba(0,0,0,.25));
+  }
+  /* Silver aluminum outer lid */
+  .laptop-body {
+    background: linear-gradient(180deg, #d8d8d8 0%, #c8c8c8 40%, #b8b8b8 100%);
+    border-radius: 16px 16px 0 0;
+    padding: 22px 22px 0;
+    position: relative;
+    border: 1px solid #a0a0a0;
+    border-bottom: none;
+  }
+  /* Dark inner bezel */
+  .laptop-bezel {
+    background: #1c1c1e;
+    border-radius: 6px 6px 0 0;
+    padding: 10px 10px 0;
+    position: relative;
+  }
+  .laptop-screen {
+    border-radius: 3px 3px 0 0;
+    overflow: hidden;
+    background: #000;
+  }
+  .laptop-screen img {
+    width: 100%; display: block;
+  }
+  /* Hinge bar */
+  .laptop-hinge {
+    background: linear-gradient(to bottom, #a8a8a8, #c0c0c0);
+    height: 5px;
+    border-left: 1px solid #909090;
+    border-right: 1px solid #909090;
+  }
+  /* Silver aluminum base */
+  .laptop-base {
+    background: linear-gradient(to bottom, #c8c8c8 0%, #d4d4d4 30%, #c0c0c0 100%);
+    height: 20px;
+    border-radius: 0 0 10px 10px;
+    border: 1px solid #a0a0a0;
+    border-top: none;
+    position: relative;
+  }
+  .laptop-base::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 22%; height: 8px;
+    background: linear-gradient(to bottom, #a8a8a8, #b8b8b8);
+    border-radius: 0 0 6px 6px;
+    border: 1px solid #909090;
+    border-top: none;
+  }
+  .laptop-camera {
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 7px; height: 7px;
+    background: #2a2a2a;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 0 1.5px #111, 0 0 0 3px #3a3a3a;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    font-weight: 500;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--lime-d);
+    margin-bottom: 1.5rem;
+  }
+  .sec-heading {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    line-height: 1.35;
+  }
+
+  /* ── CONTENT SECTIONS ── */
+  .content-section {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .content-section:first-of-type {
+    border-top: none;
+  }
+  .content-p {
+    font-size: .95rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 1rem;
+    max-width: 720px;
+  }
+  .content-p strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── DESIGN DECISIONS TABLE ── */
+  .decisions-grid {
+    display: grid;
+    gap: 0;
+    margin-top: 2rem;
+  }
+  .decision-row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .decision-row:last-child { border-bottom: none; }
+  .decision-label {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .decision-text {
+    font-size: .88rem;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.75;
+  }
+
+  /* ── VS COMPARISON ── */
+  .vs-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  .vs-title {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .vs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .vs-list li {
+    font-size: .88rem;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.6;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+  .vs-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: #d4565e;
+    font-weight: 600;
+    font-size: .75rem;
+    top: .15rem;
+  }
+
+  /* ── WHAT'S NEXT ── */
+  .next-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .next-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color .15s, transform .15s;
+  }
+  .next-card:hover {
+    border-color: var(--lime);
+    transform: translateY(-2px);
+  }
+  .next-card-title {
+    font-size: .88rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+  }
+  .next-card-text {
+    font-size: .82rem;
+    font-weight: 300;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  /* ── AI DISCLOSURE ── */
+  .disclosure {
+    margin-top: 3rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--lime-l);
+    border-radius: 10px;
+    font-size: .78rem;
+    color: var(--lime-d);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .ft-l { font-size: .75rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .75rem; color: var(--mid); text-decoration: none; }
+  .ft-r a:hover { color: var(--ink); }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+  .d4 { animation-delay: .4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .decision-row { grid-template-columns: 1fr; gap: .75rem; }
+    .next-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .ft-r { flex-wrap: wrap; justify-content: center; }
+    .laptop-wrap { filter: drop-shadow(0 10px 30px rgba(0,0,0,.2)); }
+  }
+  @media (max-width: 420px) {
+    .logo { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- PROJECT HERO -->
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 02</div>
+    <h1 class="proj-title">Launchpad</h1>
+    <p class="proj-subtitle">
+      An AI job search assistant that runs every weekday morning to surface best-fit roles, prepare tailored resumes and cover letters, and draft LinkedIn outreach — all delivered by email before you start your day.
+    </p>
+    <div class="proj-tags">
+      <span class="proj-tag">Claude API</span>
+      <span class="proj-tag">GitHub Actions</span>
+      <span class="proj-tag">Cursor</span>
+    </div>
+    <a href="https://launchpad-ten-zeta.vercel.app/" target="_blank" class="proj-cta">
+      Visit Launchpad ↗
+    </a>
+  </div>
+
+  <!-- SCREENSHOT IN LAPTOP -->
+  <div class="screenshot-wrap fade d1">
+    <div class="laptop-wrap">
+      <div class="laptop-body">
+        <div class="laptop-camera"></div>
+        <div class="laptop-bezel">
+          <div class="laptop-screen">
+            <img src="Screenshot_2026-03-07_at_9_37_00_AM.png" alt="Launchpad — AI Job Search Assistant landing page" />
+          </div>
+        </div>
+      </div>
+      <div class="laptop-hinge"></div>
+      <div class="laptop-base"></div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="content-section fade d2">
+    <div class="sec-label">Overview</div>
+    <h2 class="sec-heading">Your job search, targeted</h2>
+    <p class="content-p">
+      While setting up a LinkedIn job alert gets you approximately 50% of the way here, Launchpad goes further. It <strong>researches your target companies every morning</strong>, identifies the best-fit roles, and prepares tailored materials — so you can focus on the conversations that matter.
+    </p>
+    <p class="content-p">
+      Scoping Launchpad to a single user keeps the architecture simple and the output high-quality. A broader product would require a database layer, authentication, and multi-tenant profiles — valuable to build next, but not necessary to validate the core workflow.
+    </p>
+  </div>
+
+  <!-- DESIGN DECISIONS -->
+  <div class="content-section fade d3">
+    <div class="sec-label">Design Decisions</div>
+    <h2 class="sec-heading">Every choice has a reason</h2>
+    <div class="decisions-grid">
+      <div class="decision-row">
+        <div class="decision-label">Resume reordering, not rewriting</div>
+        <div class="decision-text">Many AI job tools rewrite bullet points, which raises authenticity concerns in hiring processes. Launchpad only reorders and removes bullets to fit one page — the candidate's exact words are always preserved.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Cover letter paragraph selection</div>
+        <div class="decision-text">Rather than generating a new cover letter for each job, Launchpad selects the best-fitting paragraphs from a human-written template. This keeps the voice authentic while adapting the content to each role.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Web search for job discovery</div>
+        <div class="decision-text">Launchpad uses Claude's web search tool to scan target company career pages directly rather than relying on aggregators like LinkedIn or Indeed. This catches roles that haven't propagated to job boards yet.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">LinkedIn outreach via search, not scraping</div>
+        <div class="decision-text">Rather than logging into LinkedIn or scraping profiles, Launchpad uses web search to surface recruiter and hiring manager names and URLs. This avoids ToS violations and keeps the tool deployable without additional credentials.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Environment variables for credentials</div>
+        <div class="decision-text">API keys and email credentials are stored as server-side environment variables, never entered into the UI. This is a cleaner security model and signals awareness of how real products handle sensitive data.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Unsubscribe and pause controls</div>
+        <div class="decision-text">Every digest email includes an unsubscribe link that immediately pauses delivery. Users can also resume and update preferences from a settings page — standard patterns for any email product.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">GitHub Actions for automation</div>
+        <div class="decision-text">The daily job search runs on a free GitHub Actions cron schedule rather than a paid server. This eliminates infrastructure cost and keeps the tool accessible to anyone with a GitHub account.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VS JOB BOARD -->
+  <div class="content-section">
+    <div class="sec-label">Comparison</div>
+    <h2 class="sec-heading">Launchpad vs. a job board alert</h2>
+    <p class="content-p">
+      A LinkedIn job alert gets you roughly halfway. Here's what it can't do:
+    </p>
+    <div class="vs-block">
+      <div class="vs-title">What job board alerts fail to do</div>
+      <ul class="vs-list">
+        <li>Tailor your resume to the specific requirements of each job description</li>
+        <li>Select and adapt cover letter paragraphs to match each company and role</li>
+        <li>Identify the right person to contact at each company and draft the outreach message</li>
+        <li>Search company career pages directly, catching roles before they appear on aggregators</li>
+        <li>Consolidate everything into a single actionable email with documents attached</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHAT'S NEXT -->
+  <div class="content-section">
+    <div class="sec-label">Roadmap</div>
+    <h2 class="sec-heading">What I'd build next</h2>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-card-title">Multi-user support</div>
+        <div class="next-card-text">Each user gets their own profile stored in a database (Vercel KV or Postgres). Currently scoped to a single user to keep the architecture simple and output quality high.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Feedback loop</div>
+        <div class="next-card-text">Add thumbs up / thumbs down on each job match in the email digest. Negative signals train Launchpad to filter out similar roles in future runs.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Admin dashboard</div>
+        <div class="next-card-text">A simple view for the operator to see active users, pause accounts, and monitor usage — necessary before sharing the tool more broadly.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Richer company context</div>
+        <div class="next-card-text">Integrate with a news API or Crunchbase to include recent company news and funding context alongside each match to help prioritize outreach.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Calendar integration</div>
+        <div class="next-card-text">After a match is flagged as interesting, automatically block time to apply and draft a follow-up reminder for one week later.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Job fit assessment and smart recommendations</div>
+        <div class="next-card-text">On days where no new roles surface at target companies, surface adjacent companies the user might not have considered — scored against their profile so every digest delivers something actionable, even on quiet days.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI DISCLOSURE -->
+  <div class="disclosure">
+    AI Disclosure: This tool was built with the assistance of Claude throughout the design and development process, including to architect the pipeline, write the Next.js application, and draft documentation.
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-l">© 2026 Katie</div>
+    <div class="ft-r">
+      <a href="index.html">Portfolio</a>
+      <a href="#">LinkedIn ↗</a>
+      <a href="#">GitHub ↗</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

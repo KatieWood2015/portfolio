@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Love Ledger — Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --ll-pink: #e05585;
+    --ll-teal: #27b5aa;
+    --ll-pink-l: #fce8f0;
+    --ll-pink-d: #a83363;
+    --ll-teal-l: #d4f2ef;
+    --ll-teal-d: #1a857c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 3rem; max-width: 1080px; margin: 0 auto;
+  }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  /* ── PROJECT HERO ── */
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; font-weight: 500;
+    color: var(--light); letter-spacing: .1em;
+    margin-bottom: 1rem;
+  }
+  .proj-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; line-height: 1.2;
+    margin-bottom: 1rem; letter-spacing: -.02em;
+  }
+  .proj-subtitle {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--mid); line-height: 1.7; margin-bottom: 2rem;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag {
+    background: var(--ll-teal-l); color: var(--ll-teal-d);
+    font-size: .7rem; font-weight: 600;
+    padding: .35rem .85rem; border-radius: 100px; letter-spacing: .03em;
+  }
+  .proj-cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--ll-pink); color: #fff;
+    padding: .85rem 1.75rem; border-radius: 10px;
+    text-decoration: none; font-size: .85rem; font-weight: 500;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .proj-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(224,85,133,.3);
+  }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    margin: 2.5rem 0 4rem;
+    background: linear-gradient(135deg, #fce8f0 0%, #d4f2ef 100%);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+  .scorecard {
+    background: #fff;
+    border-radius: 14px;
+    width: 130px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,.1);
+  }
+  .scorecard-header {
+    height: 38px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .scorecard-header.pink { background: linear-gradient(135deg, #e05585, #f07aaa); }
+  .scorecard-header.teal { background: linear-gradient(135deg, #27b5aa, #52cfc4); }
+  .scorecard-header svg { width: 20px; height: 20px; fill: rgba(255,255,255,.9); }
+  .scorecard-body {
+    padding: 1.25rem .75rem;
+    text-align: center;
+  }
+  .scorecard-num {
+    font-family: 'Lora', serif;
+    font-size: 2.5rem; font-weight: 700;
+    line-height: 1;
+  }
+  .scorecard-num.pink { color: var(--ll-pink); }
+  .scorecard-num.teal { color: var(--ll-teal); }
+  .vs-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .8rem; color: var(--mid); font-weight: 500;
+  }
+  .heart-icon {
+    position: absolute; bottom: 1.75rem; left: 50%; transform: translateX(-50%);
+    color: var(--ll-pink); font-size: 1.25rem;
+  }
+
+  /* ── CONTENT ── */
+  .content-section { margin-bottom: 4rem; }
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ll-pink); margin-bottom: 1.25rem;
+  }
+  .sec-heading {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem; font-weight: 600;
+    margin-bottom: 1.25rem; line-height: 1.35;
+  }
+  .content-p {
+    font-size: .95rem; color: var(--mid);
+    line-height: 1.75; margin-bottom: 1.25rem;
+    font-weight: 300;
+  }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+
+  /* ── FEATURE TABLE ── */
+  .feature-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    font-size: .88rem;
+  }
+  .feature-table thead th {
+    text-align: left;
+    font-weight: 600;
+    font-size: .72rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--light);
+    border-bottom: 1.5px solid var(--border);
+    padding: .5rem .75rem .75rem;
+  }
+  .feature-table tbody tr { border-bottom: 1px solid var(--border); }
+  .feature-table tbody tr:last-child { border-bottom: none; }
+  .feature-table td {
+    padding: 1rem .75rem;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .feature-table td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    width: 38%;
+    white-space: normal;
+  }
+  .feature-table td:last-child {
+    color: var(--mid);
+    font-weight: 300;
+  }
+  .feature-tag {
+    display: inline-block;
+    background: var(--ll-pink-l);
+    color: var(--ll-pink-d);
+    font-size: .65rem; font-weight: 700;
+    padding: .18rem .55rem; border-radius: 100px;
+    letter-spacing: .03em; white-space: nowrap;
+  }
+
+  /* ── ROADMAP CARDS ── */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .roadmap-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .roadmap-card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: .75rem;
+  }
+  .roadmap-card-label.pink { color: var(--ll-pink); }
+  .roadmap-card-label.teal { color: var(--ll-teal); }
+  .roadmap-card h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem; font-weight: 600;
+    margin-bottom: .75rem; line-height: 1.35;
+  }
+  .roadmap-card p {
+    font-size: .85rem; color: var(--mid);
+    line-height: 1.7; font-weight: 300;
+  }
+
+  /* ── APP SCREENSHOT ── */
+  .app-screenshot {
+    margin: 0 0 4rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,.12);
+    border: 1px solid var(--border);
+  }
+  .app-screenshot img {
+    width: 100%;
+    display: block;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2.5rem 0; margin-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .ft-l { font-size: .8rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .8rem; color: var(--light); text-decoration: none; transition: color .15s; }
+  .ft-r a:hover { color: var(--ink); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+  .d4 { animation-delay: .4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .roadmap-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .ft-r { flex-wrap: wrap; justify-content: center; }
+    .hero-visual { gap: 1.25rem; padding: 2rem 1rem 2.75rem; }
+    .scorecard { width: 110px; }
+    .scorecard-num { font-size: 2rem; }
+    .feature-table td:first-child { width: 45%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- PROJECT HERO -->
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 08</div>
+    <h1 class="proj-title">The Love Ledger</h1>
+    <p class="proj-subtitle">The to-do list that keeps score. A playful way for couples to tackle life's tasks together. Partners add and complete shared to-dos across custom categories: earning points, trading the lead, and keeping score. The loser picks a fun challenge at the end of each week. Built to make the invisible work of running a life together visible, trackable, and genuinely fun.</p>
+    <div class="proj-tags">
+      <span class="proj-tag">Firebase</span>
+      <span class="proj-tag">React</span>
+      <span class="proj-tag">Claude Code</span>
+      <span class="proj-tag">Data Layer</span>
+      <span class="proj-tag">Multi-User</span>
+    </div>
+    <a href="https://love-ledger-eab46.web.app/" target="_blank" class="proj-cta">Visit The Love Ledger ↗</a>
+  </div>
+
+  <!-- HERO VISUAL -->
+  <div class="hero-visual fade d1">
+    <div class="scorecard">
+      <div class="scorecard-header pink">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" fill="none" stroke="white" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="white" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" stroke="white" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke="white" stroke-width="2"/></svg>
+      </div>
+      <div class="scorecard-body">
+        <div class="scorecard-num pink">7</div>
+      </div>
+    </div>
+    <div class="vs-label">vs.</div>
+    <div class="scorecard">
+      <div class="scorecard-header teal">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" fill="none" stroke="white" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="white" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" stroke="white" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke="white" stroke-width="2"/></svg>
+      </div>
+      <div class="scorecard-body">
+        <div class="scorecard-num teal">12</div>
+      </div>
+    </div>
+    <div class="heart-icon">♥</div>
+  </div>
+
+  <!-- CONTEXT -->
+  <div class="content-section fade d2">
+    <div class="sec-label">Context</div>
+    <h2 class="sec-heading">Sharing the mental load</h2>
+    <p class="content-p">In most households, one person carries more of the invisible work. No matter how much you try to share the load, the work isn't visible enough to split evenly.</p>
+    <p class="content-p">The Love Ledger makes that work concrete. <strong>Every task is logged, every contribution is scored, and both partners can see exactly where things stand.</strong> We are gamifying collaboration to help couples work together even better!</p>
+  </div>
+
+  <!-- APP SCREENSHOT -->
+  <div class="app-screenshot fade d3">
+    <img src="assets/love-ledger-app.png" alt="The Love Ledger app — Katie vs Julius scorecard with task categories">
+  </div>
+
+  <!-- DESIGN DECISIONS -->
+  <div class="content-section fade d3">
+    <div class="sec-label">Design Decisions</div>
+    <h2 class="sec-heading">Simple rules, real stakes</h2>
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Why it matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="feature-tag">+1 / +2</span><br><br>+1 to create, +2 to complete</td>
+          <td>Gamify the behaviors you want the users to build. Creating tasks is valuable! It means you noticed something needed doing. Completing them is worth even more.</td>
+        </tr>
+        <tr>
+          <td>Affirmation banners</td>
+          <td>Reinforce task completion with positive affirmation for desired behaviors.</td>
+        </tr>
+        <tr>
+          <td>Weekly reset</td>
+          <td>Prevents runaway leads. Every Sunday is a clean slate.</td>
+        </tr>
+        <tr>
+          <td>Targeted notifications</td>
+          <td>Balancing engagement with intentionality.</td>
+        </tr>
+        <tr>
+          <td>Fun penalties</td>
+          <td>The loser picks from challenges like "plan a date night" or "cook dinner." The punishment is quality time.</td>
+        </tr>
+        <tr>
+          <td>Customization vs. Standardization</td>
+          <td>Promote adoption by setting defaults, but allow users the flexibility to customize to their needs.</td>
+        </tr>
+        <tr>
+          <td>Color identity</td>
+          <td>Each player picks a color. It flows through the scorecards, notifications, and the entire UI.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="content-section fade d4">
+    <div class="sec-label">What's next</div>
+    <h2 class="sec-heading">The roadmap to a defensible product</h2>
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <div class="roadmap-card-label pink">Scrapbook</div>
+        <h3>Celebrating the journey</h3>
+        <p>In our next build, we plan to launch a feature where at the end of each week, the loser uploads a photo of their completed challenge. Over time, this builds a timeline scrapbook — a scrollable record of every week's score, challenge, and proof of completion. It's part accountability, part shared memory.</p>
+      </div>
+      <div class="roadmap-card">
+        <div class="roadmap-card-label teal">Leaderboards</div>
+        <h3>Sharing the journey</h3>
+        <p>Couples opt into a shared leaderboard with friends: most tasks completed, longest win streaks, biggest blowouts, etc. This creates same-side network effects where users derive deeper value from being able to share the experience and "compete" with their friends.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="wrap">
+  <footer>
+    <span class="ft-l">© 2025 Katie Wood</span>
+    <div class="ft-r">
+      <a href="https://www.linkedin.com/in/katiewood2015/" target="_blank">LinkedIn ↗</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

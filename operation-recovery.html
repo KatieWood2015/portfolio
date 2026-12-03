@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation Recovery — Interactive Crossword Gift | Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --lime: #93C572;
+    --lime-l: #d4edbc;
+    --lime-d: #5a8f3e;
+    --or-dark: #1a2744;
+    --or-accent: #3a5fa0;
+    --or-light: #dce8f8;
+    --or-mid: #a8c0e8;
+    --or-grid: #f0f4fb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 3rem; max-width: 1080px; margin: 0 auto;
+  }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  /* ── PROJECT HERO ── */
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; font-weight: 500;
+    color: var(--light); letter-spacing: .1em; margin-bottom: 1rem;
+  }
+  .proj-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; line-height: 1.2;
+    margin-bottom: 1rem; letter-spacing: -.02em;
+  }
+  .proj-subtitle {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--mid); max-width: 640px;
+    line-height: 1.7; margin-bottom: 2rem;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag {
+    background: var(--or-light); color: var(--or-dark);
+    font-size: .7rem; font-weight: 600;
+    padding: .35rem .85rem; border-radius: 100px; letter-spacing: .03em;
+  }
+  .proj-cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--or-dark); color: #fff;
+    padding: .85rem 1.75rem; border-radius: 10px;
+    text-decoration: none; font-size: .85rem; font-weight: 500;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .proj-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,39,68,.3);
+  }
+
+  /* ── CROSSWORD PREVIEW ── */
+  .crossword-preview {
+    margin: 2rem 0 4rem;
+    background: var(--or-dark);
+    border-radius: 18px;
+    padding: 3rem;
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+  }
+  .crossword-grid-demo {
+    flex-shrink: 0;
+  }
+  .grid-table {
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .grid-table td {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(255,255,255,.15);
+    text-align: center;
+    font-size: .75rem; font-weight: 600;
+    color: #fff;
+    position: relative;
+  }
+  .grid-table td.filled { background: rgba(255,255,255,.08); }
+  .grid-table td.black { background: rgba(0,0,0,.4); border-color: rgba(0,0,0,.3); }
+  .grid-table td.correct { background: rgba(147,197,114,.25); color: var(--lime); }
+  .grid-table td .num {
+    position: absolute; top: 2px; left: 3px;
+    font-size: .45rem; color: rgba(255,255,255,.45); font-weight: 500;
+  }
+  .preview-text { flex: 1; }
+  .preview-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--or-mid);
+    margin-bottom: .75rem;
+  }
+  .preview-heading {
+    font-family: 'Lora', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: #fff; line-height: 1.3; margin-bottom: 1rem;
+  }
+  .preview-clue {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    margin-bottom: .6rem;
+  }
+  .clue-dir {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem; color: var(--or-mid);
+    letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: .2rem;
+  }
+  .clue-text {
+    font-size: .82rem; color: rgba(255,255,255,.75);
+    font-style: italic; line-height: 1.4;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem; font-weight: 500;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--lime-d); margin-bottom: 1.5rem;
+  }
+  .sec-heading {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem; font-weight: 600;
+    margin-bottom: 1.25rem; line-height: 1.35;
+  }
+
+  /* ── CONTENT SECTIONS ── */
+  .content-section { padding: 3rem 0; border-top: 1px solid var(--border); }
+  .content-p {
+    font-size: .95rem; font-weight: 300;
+    line-height: 1.85; color: var(--mid);
+    margin-bottom: 1rem; max-width: 720px;
+  }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+
+  /* ── DESIGN DECISIONS ── */
+  .decisions-grid { display: grid; gap: 0; margin-top: 2rem; }
+  .decision-row {
+    display: grid; grid-template-columns: 260px 1fr;
+    gap: 2rem; padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border); align-items: start;
+  }
+  .decision-row:last-child { border-bottom: none; }
+  .decision-label { font-size: .82rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
+  .decision-text { font-size: .88rem; font-weight: 300; color: var(--mid); line-height: 1.75; }
+
+  /* ── FEATURES GRID ── */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 2rem;
+  }
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    border-top: 3px solid var(--or-accent);
+  }
+  .feature-icon {
+    font-size: 1.4rem; margin-bottom: .75rem;
+  }
+  .feature-title { font-size: .88rem; font-weight: 600; margin-bottom: .4rem; }
+  .feature-text { font-size: .8rem; font-weight: 300; color: var(--mid); line-height: 1.6; }
+
+  /* ── VS BLOCK ── */
+  .vs-block {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2.5rem; margin-top: 2rem;
+  }
+  .vs-title {
+    font-family: 'Lora', serif; font-size: 1.15rem;
+    font-weight: 600; margin-bottom: 1.5rem;
+  }
+  .vs-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+  .vs-list li {
+    font-size: .88rem; font-weight: 300; color: var(--mid);
+    line-height: 1.6; padding-left: 1.5rem; position: relative;
+  }
+  .vs-list li::before {
+    content: '✕'; position: absolute; left: 0;
+    color: #d4565e; font-weight: 600; font-size: .75rem; top: .15rem;
+  }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2rem;
+  }
+  .stat-card {
+    background: var(--or-light); border-radius: 12px;
+    padding: 1.5rem; text-align: center;
+  }
+  .stat-value {
+    font-family: 'Lora', serif; font-size: 2.2rem;
+    font-weight: 600; color: var(--or-dark);
+    line-height: 1; margin-bottom: .4rem;
+  }
+  .stat-label { font-size: .78rem; color: var(--or-accent); font-weight: 400; line-height: 1.4; }
+
+  /* ── WHAT'S NEXT ── */
+  .next-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.25rem; margin-top: 2rem;
+  }
+  .next-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color .15s, transform .15s;
+  }
+  .next-card:hover { border-color: var(--or-accent); transform: translateY(-2px); }
+  .next-card-title { font-size: .88rem; font-weight: 600; margin-bottom: .5rem; }
+  .next-card-text { font-size: .82rem; font-weight: 300; color: var(--mid); line-height: 1.65; }
+
+  /* ── AI DISCLOSURE ── */
+  .disclosure {
+    margin-top: 3rem; padding: 1.25rem 1.5rem;
+    background: var(--lime-l); border-radius: 10px;
+    font-size: .78rem; color: var(--lime-d);
+    line-height: 1.6; font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border); padding: 2.5rem 0;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 4rem;
+  }
+  .ft-l { font-size: .75rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .75rem; color: var(--mid); text-decoration: none; }
+  .ft-r a:hover { color: var(--ink); }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+  .d4 { animation-delay: .4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .crossword-preview { flex-direction: column; gap: 1.5rem; padding: 2rem 1.5rem; }
+    .crossword-grid-demo { align-self: center; }
+    .stat-row { grid-template-columns: 1fr; gap: 1rem; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .decision-row { grid-template-columns: 1fr; gap: .75rem; }
+    .next-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .ft-r { flex-wrap: wrap; justify-content: center; }
+  }
+  @media (max-width: 420px) {
+    .logo { font-size: 1rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .grid-table td { width: 28px; height: 28px; font-size: .65rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- PROJECT HERO -->
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 03</div>
+    <h1 class="proj-title">Operation Recovery</h1>
+    <p class="proj-subtitle">
+      A mobile-friendly interactive crossword puzzle website built as a get-well gift. Ten family members each contributed a personalized puzzle filled with inside jokes, shared memories, and clues only the recipient would know.
+    </p>
+    <div class="proj-tags">
+      <span class="proj-tag">React</span>
+      <span class="proj-tag">HTML</span>
+      <span class="proj-tag">ClaudeCode</span>
+      <span class="proj-tag">Netlify</span>
+    </div>
+    <a href="https://operationrecovery.netlify.app/" target="_blank" class="proj-cta">
+      Play Operation Recovery ↗
+    </a>
+  </div>
+
+  <!-- CROSSWORD VISUAL -->
+  <div class="fade d1">
+    <div class="crossword-preview">
+      <div class="crossword-grid-demo">
+        <table class="grid-table">
+          <tr>
+            <td class="black"></td>
+            <td class="filled correct"><span class="num">1</span>F</td>
+            <td class="black"></td>
+            <td class="black"></td>
+            <td class="filled"><span class="num">2</span>S</td>
+          </tr>
+          <tr>
+            <td class="filled"><span class="num">3</span>F</td>
+            <td class="filled correct">A</td>
+            <td class="filled correct">M</td>
+            <td class="filled correct">I</td>
+            <td class="filled">U</td>
+          </tr>
+          <tr>
+            <td class="black"></td>
+            <td class="filled correct">L</td>
+            <td class="black"></td>
+            <td class="black"></td>
+            <td class="filled">R</td>
+          </tr>
+          <tr>
+            <td class="filled"><span class="num">4</span>J</td>
+            <td class="filled correct">L</td>
+            <td class="filled">O</td>
+            <td class="filled">K</td>
+            <td class="filled">G</td>
+          </tr>
+          <tr>
+            <td class="black"></td>
+            <td class="filled correct">S</td>
+            <td class="black"></td>
+            <td class="black"></td>
+            <td class="filled">E</td>
+          </tr>
+        </table>
+      </div>
+      <div class="preview-text">
+        <div class="preview-label">10 puzzles &middot; 10 contributors</div>
+        <div class="preview-heading">Every clue is a memory only one person could answer.</div>
+        <div class="preview-clue">
+          <div class="clue-dir">1 Across</div>
+          <div class="clue-text">"What we call the annual trip to the lake house"</div>
+        </div>
+        <div class="preview-clue">
+          <div class="clue-dir">2 Down</div>
+          <div class="clue-text">"The nickname you gave your first car"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="content-section fade d2">
+    <div class="sec-label">Overview</div>
+    <p class="content-p">
+      When a family member was facing weeks of recovery after knee surgery, I wanted to give something more meaningful than flowers. The idea: <strong>10 family members, each contributing one puzzle</strong> full of personal clues — something the recipient could work through gradually during the slow days of recovery.
+    </p>
+    <p class="content-p">
+      The technical challenge was building a puzzle experience that felt polished on a phone screen held bedside — touch-friendly, familiar, and rewarding — while keeping the whole thing deployable as a single link anyone could share instantly via QR code from a physical companion booklet.
+    </p>
+  </div>
+
+  <!-- DESIGN DECISIONS -->
+  <div class="content-section">
+    <div class="sec-label">Design Decisions</div>
+    <h2 class="sec-heading">Every choice has a reason</h2>
+    <div class="decisions-grid">
+      <div class="decision-row">
+        <div class="decision-label">LocalStorage for progress</div>
+        <div class="decision-text">Recovery is non-linear — naps, visitors, and fatigue constantly interrupt the day. Saving progress to localStorage means the recipient can close the browser at any moment and return exactly where they left off, puzzle by puzzle, without losing their place. This turns a multi-week recovery into a gentle, continuous journey through the puzzles rather than a series of restarts.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Optimized for mobile</div>
+        <div class="decision-text">People recovering from surgery are far more likely to be lying in bed with their phone than sitting at a desk with a laptop. Building mobile-first — tap-to-select cells, a fixed active clue above the grid, and a native keyboard that doesn't obscure the puzzle — meets the user at their most natural mode of engagement.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Completion celebrations</div>
+        <div class="decision-text">Finishing a puzzle during recovery is a small but real win. Each completed puzzle triggers a personalized message from the contributor, creating a moment of connection and joy. Completing all ten reveals a final "Mission Accomplished" banner — a meaningful milestone during a hard week.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Check / Reveal / Clear</div>
+        <div class="decision-text">Recovery is not the time for frustration. Green/red cell feedback lets the solver know immediately if an answer is correct, a full reveal is available when stuck, and a clear option resets a puzzle without judgment. The goal is to sustain engagement — not to test resilience.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VS STANDARD PUZZLE BOOK -->
+  <div class="content-section">
+    <div class="sec-label">Comparison</div>
+    <h2 class="sec-heading">Operation Recovery vs. a puzzle book from the store</h2>
+    <p class="content-p">A printed crossword book from a bookstore serves a similar purpose. But it can't:</p>
+    <div class="vs-block">
+      <div class="vs-title">What a standard puzzle book can't do</div>
+      <ul class="vs-list">
+        <li>Contain deeply personal clues that only the recipient would know the answers to</li>
+        <li>Let the solver type answers directly into the grid and receive instant correctness feedback</li>
+        <li>Track progress across puzzles and celebrate milestones during a multi-week recovery</li>
+        <li>Be updated or corrected after delivery without reprinting</li>
+        <li>Be accessed instantly from a phone on the nightstand via a QR code in the physical book</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHAT'S NEXT -->
+  <div class="content-section">
+    <div class="sec-label">Roadmap</div>
+    <h2 class="sec-heading">What I'd build next</h2>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-card-title">Family reply cards</div>
+        <div class="next-card-text">Allow the recipient to write back to each puzzle's author with a reaction or memory the clue triggered — turning a one-way gift into a two-way exchange.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Multi-user puzzle creation</div>
+        <div class="next-card-text">Build a simple puzzle submission flow so any group — not just this family — can create a collaborative crossword for someone they love. Contributors fill out a form with their clues and answers; the tool handles layout and bundles everything into a shareable link.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Incremental hints</div>
+        <div class="next-card-text">Add a hint system that reveals one letter at a time rather than the full answer, extending the life of each puzzle without completely giving it away.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Per-cell state persistence</div>
+        <div class="next-card-text">Save in-progress letter entries to localStorage so partially completed grids survive sessions, not just solved/unsolved state.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI DISCLOSURE -->
+  <div class="disclosure">
+    AI Disclosure: This project was built with the assistance of Claude throughout the design and development process, including crossword grid generation, React application architecture, print-ready PDF production, and iterative design refinement of both the digital and physical deliverables.
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-l">&copy; 2026 Katie</div>
+    <div class="ft-r">
+      <a href="index.html">Portfolio</a>
+      <a href="#">LinkedIn ↗</a>
+      <a href="#">GitHub ↗</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

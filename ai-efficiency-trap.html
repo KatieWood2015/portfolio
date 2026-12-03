@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI Efficiency Trap | Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --lime: #93C572;
+    --lime-l: #d4edbc;
+    --lime-d: #5a8f3e;
+    /* Page accent: deep forest + crimson */
+    --fs-dark:   #1c2b23;
+    --fs-accent: #b03040;
+    --fs-mid:    #d45a6a;
+    --fs-light:  #fdf0f2;
+    /* Matrix quadrant colors */
+    --q-red-bg:    #fdecea; --q-red-bdr:   #e8a8a0; --q-red-txt:   #9b2c1e;
+    --q-amber-bg:  #fff8e1; --q-amber-bdr: #f0d060; --q-amber-txt: #7a5500;
+    --q-teal-bg:   #e8f5f0; --q-teal-bdr:  #90d0b8; --q-teal-txt:  #1a5040;
+    --q-green-bg:  #e6f4ec; --q-green-bdr: #5aba80; --q-green-txt: #0d4a28;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; max-width: 1080px; margin: 0 auto; }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  /* ── HERO ── */
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 500; color: var(--light); letter-spacing: .1em; margin-bottom: 1rem; }
+  .proj-title { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -.02em; }
+  .proj-subtitle { font-size: 1.1rem; font-weight: 300; color: var(--mid); line-height: 1.7; margin-bottom: 2rem; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag { background: var(--fs-light); color: var(--fs-dark); font-size: .7rem; font-weight: 600; padding: .35rem .85rem; border-radius: 100px; letter-spacing: .03em; border: 1px solid #eac0c5; }
+
+
+  /* ── CONTENT SECTIONS ── */
+  .content-section { padding: 3rem 0; border-top: 1px solid var(--border); }
+  .sec-label { font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #8a2030; margin-bottom: 1.5rem; }
+  .sec-heading { font-family: 'Lora', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.25rem; line-height: 1.35; }
+  .content-p { font-size: .95rem; font-weight: 300; line-height: 1.85; color: var(--mid); margin-bottom: 1rem; }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+
+  /* ── VALUE MATRIX ── */
+  .matrix-wrap {
+    margin: 2rem 0 4rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 2rem 1.5rem;
+    max-width: 620px;
+  }
+  .matrix-title { font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--light); margin-bottom: 1.25rem; }
+
+  /* Single CSS grid — axis labels + axis lines + quads */
+  .matrix-layout {
+    display: grid;
+    grid-template-columns: 22px 22px 14px 1fr 1fr;
+    grid-template-rows: auto auto 14px auto auto;
+    gap: 6px;
+  }
+  /* Y-axis: "Strategic Importance" spanning both quad rows */
+  .y-main-label {
+    grid-row: 1 / 3; grid-column: 1;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: .88rem; font-weight: 700; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: .01em;
+  }
+  /* "Transformational" — top of row 1 */
+  .y-top-label {
+    grid-row: 1; grid-column: 2;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: .72rem; font-style: italic; color: var(--mid);
+    display: flex; align-items: center; justify-content: flex-end;
+  }
+  /* "Incremental" — bottom of row 2 */
+  .y-bot-label {
+    grid-row: 2; grid-column: 2;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: .72rem; font-style: italic; color: var(--mid);
+    display: flex; align-items: center; justify-content: flex-start;
+  }
+  /* Y-axis line with arrows on both ends */
+  .y-axis-line {
+    grid-row: 1 / 3; grid-column: 3;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  /* X-axis line with arrows on both ends */
+  .x-axis-line {
+    grid-row: 3; grid-column: 4 / 6;
+    display: flex; align-items: center;
+  }
+  .ax-arr { font-size: .42rem; color: #c8c8c8; line-height: 1; flex-shrink: 0; }
+  .ax-seg { background: #d4d4d4; flex: 1; }
+  .y-axis-line .ax-seg { width: 1.5px; margin: 2px 0; }
+  .x-axis-line .ax-seg { height: 1.5px; margin: 0 2px; }
+  /* Quadrant positions */
+  .q-tl { grid-row: 1; grid-column: 4; }
+  .q-tr { grid-row: 1; grid-column: 5; }
+  .q-bl { grid-row: 2; grid-column: 4; }
+  .q-br { grid-row: 2; grid-column: 5; justify-content: flex-start; }
+  /* X-axis sub-labels */
+  .x-label-l {
+    grid-row: 4; grid-column: 4;
+    font-size: .72rem; font-style: italic; color: var(--mid); padding-top: 4px;
+  }
+  .x-label-r {
+    grid-row: 4; grid-column: 5;
+    font-size: .72rem; font-style: italic; color: var(--mid);
+    text-align: right; padding-top: 4px;
+  }
+  .x-main-label {
+    grid-row: 5; grid-column: 4 / 6;
+    text-align: center; font-size: .92rem; font-weight: 700;
+    color: var(--ink); padding-bottom: .25rem;
+  }
+
+  .quadrant {
+    border-radius: 8px; padding: .85rem 1rem;
+    display: flex; flex-direction: column; gap: .28rem;
+    justify-content: center;
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .q-name { font-size: .95rem; font-weight: 700; line-height: 1.3; }
+  .q-sub  { font-size: .82rem; font-style: italic; line-height: 1.25; }
+  .q-desc { font-size: .76rem; font-weight: 400; line-height: 1.45; margin-top: .15rem; }
+
+  /* Orange — top-left (analytical & insight tools) */
+  .q-orange { background: #fff7ed; border: 1.5px solid #fdba74; }
+  .q-orange .q-name { color: #c2410c; }
+  .q-orange .q-sub  { color: #ea580c; }
+  .q-orange .q-desc { color: #9a3412; }
+
+  /* Green — top-right target zone */
+  .q-green { background: #dcfce7; border: 2px solid #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
+  .q-green .q-name { color: #15803d; }
+  .q-green .q-sub  { color: #16a34a; }
+  .q-green .q-desc { color: #166534; }
+
+  /* Red — bottom-left (commodity accelerators) */
+  .q-red { background: #fee2e2; border: 1.5px solid #fca5a5; }
+  .q-red .q-name { color: #b91c1c; }
+  .q-red .q-sub  { color: #dc2626; }
+  .q-red .q-desc { color: #991b1b; }
+
+  /* Yellow — bottom-right (embedded efficiency platforms) */
+  .q-yellow { background: #fefce8; border: 1.5px solid #fde047; }
+  .q-yellow .q-name { color: #a16207; }
+  .q-yellow .q-sub  { color: #ca8a04; }
+  .q-yellow .q-desc { color: #854d0e; }
+
+  .content-bullets { list-style: none; margin: .25rem 0 1rem 0; display: flex; flex-direction: column; gap: .4rem; }
+  .content-bullets li { font-size: .95rem; font-weight: 300; color: var(--mid); line-height: 1.75; padding-left: 1.25rem; position: relative; }
+  .content-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--light); }
+
+  /* ── TACTIC PILLS ── */
+  .tactic-pills { display: flex; flex-direction: column; gap: .5rem; margin-top: 1rem; margin-bottom: 2rem; }
+  .tactic-pill { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: .85rem 1.1rem .85rem 2rem; font-size: .85rem; font-weight: 300; color: var(--mid); line-height: 1.6; position: relative; }
+  .tactic-pill::before { content: '→'; position: absolute; left: .65rem; color: var(--fs-accent); font-size: .92rem; font-weight: 700; top: .82rem; }
+  .tactic-pill strong { font-weight: 700; color: var(--fs-accent); }
+
+  /* ── ADOPTION GAP CASCADE ── */
+  .gaps-cascade { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+  .gap-row { display: flex; gap: 1.25rem; align-items: stretch; }
+  .gap-spine {
+    display: flex; flex-direction: column; align-items: center;
+    flex-shrink: 0; width: 36px;
+  }
+  .gap-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--fs-accent); color: white;
+    font-family: 'JetBrains Mono', monospace; font-size: .65rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; letter-spacing: .04em;
+  }
+  .gap-line { width: 2px; flex: 1; background: var(--border); margin: 4px 0; }
+  .gap-connector {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .6rem 0 .6rem 0;
+    margin-left: calc(36px + 1.25rem);
+  }
+  .gap-connector-text {
+    font-size: .72rem; font-style: italic; color: var(--light); line-height: 1.5;
+  }
+  .gap-connector-arrow { color: var(--border); font-size: .9rem; flex-shrink: 0; }
+  .gap-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.4rem 1.5rem;
+    flex: 1; margin-bottom: 0;
+  }
+  .gap-card:hover { border-color: #d0c0c4; }
+  .gap-title { font-size: .92rem; font-weight: 600; color: var(--ink); margin-bottom: .45rem; line-height: 1.4; }
+  .gap-body { font-size: .82rem; font-weight: 300; color: var(--mid); line-height: 1.7; margin-bottom: .9rem; }
+  .gap-quote {
+    font-size: .78rem; font-style: italic; color: var(--mid);
+    border-left: 2px solid var(--fs-mid); padding-left: .85rem; line-height: 1.6;
+  }
+
+  /* ── SOLUTIONS ── */
+  .solution-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; margin-top: 1.5rem; }
+  .solution-card.primary { border-color: #e8c0c5; background: var(--fs-light); margin-top: 2rem; }
+  .solution-num { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--fs-accent); letter-spacing: .1em; margin-bottom: .5rem; }
+  .solution-title { font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: .75rem; line-height: 1.35; }
+  .solution-body { font-size: .85rem; font-weight: 300; color: var(--mid); line-height: 1.75; margin-bottom: 1.25rem; }
+  .tactic-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .tactic-list li { font-size: .82rem; font-weight: 300; color: var(--mid); line-height: 1.6; padding-left: 1.25rem; position: relative; }
+  .tactic-list li::before { content: '→'; position: absolute; left: 0; color: var(--fs-accent); font-size: .75rem; top: .1rem; }
+  .tactic-list li strong { font-weight: 500; color: var(--ink); }
+
+  /* ── VISIBILITY SPOTLIGHT ── */
+  .visibility-block {
+    margin: 1.5rem 0;
+    border: 2px solid var(--fs-accent);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .visibility-header {
+    background: var(--fs-accent);
+    padding: .85rem 1.5rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .visibility-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: .6rem; font-weight: 600;
+    color: rgba(255,255,255,.9); letter-spacing: .14em; text-transform: uppercase;
+  }
+  .visibility-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: .58rem;
+    background: rgba(255,255,255,.1); color: rgba(255,255,255,.7);
+    padding: .2rem .55rem; border-radius: 4px; letter-spacing: .06em;
+  }
+  .visibility-body { padding: 1.5rem; background: var(--white); }
+  .visibility-headline { font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: .75rem; line-height: 1.4; }
+  .visibility-p { font-size: .88rem; font-weight: 300; color: var(--mid); line-height: 1.75; margin-bottom: 1rem; }
+  .visibility-p strong { font-weight: 500; color: var(--ink); }
+  .visibility-tactics { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+  .vis-tactic { background: #f8f4f5; border: 1px solid #ecd8da; border-radius: 8px; padding: .9rem 1rem; }
+  .vis-tactic-title { font-size: .8rem; font-weight: 600; color: var(--fs-dark); margin-bottom: .3rem; }
+  .vis-tactic-body { font-size: .75rem; font-weight: 300; color: var(--mid); line-height: 1.6; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--fs-accent); border-radius: 14px;
+    padding: 2rem; margin-top: 2rem;
+    color: rgba(255,255,255,.9); font-size: .92rem; line-height: 1.8; font-weight: 600;
+  }
+  .callout strong { font-weight: 700; color: white; }
+
+  .disclosure { margin-top: 3rem; font-size: .78rem; color: var(--light); line-height: 1.6; font-style: italic; }
+  footer { border-top: 1px solid var(--border); padding: 2.5rem 0; display: flex; justify-content: space-between; align-items: center; margin-top: 4rem; }
+  .ft-l { font-size: .75rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .75rem; color: var(--mid); text-decoration: none; }
+  .ft-r a:hover { color: var(--ink); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .stat-bar { gap: 1.5rem; }
+    .matrix-layout { grid-template-columns: 18px 18px 12px 1fr 1fr; grid-template-rows: auto auto 12px auto auto; }
+    .visibility-tactics { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .ft-r { flex-wrap: wrap; justify-content: center; }
+  }
+  @media (max-width: 420px) {
+    .logo { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="proj-hero fade">
+    <div class="proj-num">FIELD STUDY</div>
+    <h1 class="proj-title">The AI Efficiency Trap and How to Escape It</h1>
+    <p class="proj-subtitle">
+      Interviews with operators, founders, and product leaders across 14 companies reveal why the AI industry's bet on efficiency is a strategic trap — and what builders must do before the window closes.
+    </p>
+    <div class="proj-tags">
+      <span class="proj-tag">Primary Research</span>
+      <span class="proj-tag">AI Strategy</span>
+      <span class="proj-tag">Enterprise Adoption</span>
+      <span class="proj-tag">Product</span>
+    </div>
+  </div>
+
+  <!-- AI VALUE MATRIX -->
+  <div class="matrix-wrap fade d2">
+    <div class="matrix-title">Figure 1 — The AI Value Creation Matrix</div>
+    <div class="matrix-layout">
+
+      <!-- Y-axis labels -->
+      <div class="y-main-label">Strategic Importance</div>
+      <div class="y-top-label">Transformational</div>
+      <div class="y-bot-label">Incremental</div>
+      <div class="y-axis-line"><span class="ax-arr">▲</span><span class="ax-seg"></span><span class="ax-arr">▼</span></div>
+
+      <!-- Top row quadrants -->
+      <div class="quadrant q-orange q-tl">
+        <div class="q-name">Analytical &amp; Insight Tools</div>
+        <div class="q-sub">High potential, low capture</div>
+        <div class="q-desc">Improves understanding but doesn't yet reshape the system</div>
+      </div>
+      <div class="quadrant q-green q-tr">
+        <div class="q-name">Discovery Engines</div>
+        <div class="q-sub">Durable advantage</div>
+        <div class="q-desc">Unlocks fundamentally new outcomes, creating a durable advantage</div>
+      </div>
+
+      <!-- Bottom row quadrants -->
+      <div class="quadrant q-red q-bl">
+        <div class="q-name">Commodity Accelerators</div>
+        <div class="q-sub">Easy to Buy, Easy to Replace</div>
+        <div class="q-desc">This is where most AI companies start and many will stall. As models commoditize, differentiation collapses</div>
+      </div>
+      <div class="quadrant q-yellow q-br">
+        <div class="q-name">Embedded Efficiency Platforms</div>
+        <div class="q-sub">Sticky, but bounded</div>
+        <div class="q-desc">Efficiency gains delivered through deep integration across workflows or systems.</div>
+      </div>
+
+      <!-- X-axis line + labels -->
+      <div class="x-axis-line"><span class="ax-arr">◀</span><span class="ax-seg"></span><span class="ax-arr">▶</span></div>
+      <div class="x-label-l">Standalone tool</div>
+      <div class="x-label-r">Core System</div>
+      <div class="x-main-label">Depth of Integration</div>
+
+    </div>
+  </div>
+
+  <!-- PART 1: THE PROBLEM -->
+  <div class="content-section fade d2">
+    <div class="sec-label">Part 1 — The Problem</div>
+    <h2 class="sec-heading">Why Efficiency Drives AI Go-To-Market Strategies</h2>
+    <p class="content-p">The industry's fixation on efficiency is not an accident.</p>
+    <p class="content-p">There are structural advantages that make efficiency attractive to both customers and investors:</p>
+    <ul class="content-bullets">
+      <li>Efficiency offers a fast path to value capture</li>
+      <li>Productivity gains are relatively easy to demonstrate, quantify, and sell</li>
+      <li>These narratives map cleanly to ROI, making them attractive to investors</li>
+    </ul>
+    <p class="content-p">For buyers, efficiency tools require little behavioral change. They promise to fit into existing workflows rather than reinvent them. Ease of adoption helps lower the cost for organizations considering purchasing AI tools, which is critical to the proliferation of new technologies.</p>
+    <p class="content-p">For builders, products targeting efficiency often require lower barriers to entry. Access to broadly available data and increasingly powerful general-purpose tools have enabled a flood of companies to build similar offerings at speed.</p>
+    <p class="content-p">Efficiency shaped the AI marketplace, but it may be a false promise to builders; the qualities that attracted builders to efficiency as a value proposition are exactly what makes this opportunity fleeting.</p>
+  </div>
+
+  <!-- PART 2: THE REALITY -->
+  <div class="content-section">
+    <div class="sec-label">Part 2 — The Reality</div>
+    <h2 class="sec-heading">What's Actually Happening Inside Companies</h2>
+    <p class="content-p">
+      Interviews with enterprise knowledge workers across industries revealed consistent patterns in how AI tools are actually used — and where adoption stalls. Together, these gaps reveal a critical constraint: <strong>AI is being confined to work where failure is acceptable.</strong>
+    </p>
+
+    <div class="gaps-cascade">
+
+      <!-- GAP 01 -->
+      <div class="gap-row">
+        <div class="gap-spine">
+          <div class="gap-dot">01</div>
+          <div class="gap-line"></div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-title">Low-Stakes Delegation</div>
+          <div class="gap-body">Users delegate "admin" tasks — emails, summaries — but refuse to fully delegate "core" tasks like data analysis or modeling. The cost of an error in their expertise domain is too high.</div>
+          <div class="gap-quote">"It's good at being a smart analyst, but it's not good at being a mediocre analyst... it's not good at me saying 'Hey, do exactly this' and then it just does it."</div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR 01→02 -->
+      <div class="gap-connector">
+        <div class="gap-connector-arrow">↓</div>
+        <div class="gap-connector-text">Because core tasks are withheld, every error in low-stakes work feels more costly — and trust erodes further.</div>
+      </div>
+
+      <!-- GAP 02 -->
+      <div class="gap-row">
+        <div class="gap-spine">
+          <div class="gap-dot">02</div>
+          <div class="gap-line"></div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-title">Trust Ceiling</div>
+          <div class="gap-body">AI is used where it can assist, but not where it must be right. Users limit its use to contexts where outputs can be easily verified — creating a hard ceiling on both adoption and impact.</div>
+          <div class="gap-quote">"It just makes me question the accuracy of any of it... for activities that require precision, they rely on their expertise to check the work."</div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR 02→03 -->
+      <div class="gap-connector">
+        <div class="gap-connector-arrow">↓</div>
+        <div class="gap-connector-text">Hitting the trust ceiling, users stop exploring new capabilities — settling into a narrow set of safe, repeatable patterns.</div>
+      </div>
+
+      <!-- GAP 03 -->
+      <div class="gap-row">
+        <div class="gap-spine">
+          <div class="gap-dot">03</div>
+          <div class="gap-line"></div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-title">Limited Exploration</div>
+          <div class="gap-body">Users enter a brief "honeymoon phase" of experimentation, then quickly rein in usage to a few reliable patterns once the tool fails to meet one high-bar expectation. Exploration collapses.</div>
+          <div class="gap-quote">"I was far more exploratory for the first couple months... now I've definitely reined in on how I use it to where now it just does the same functions over and over again."</div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR 03→04 -->
+      <div class="gap-connector">
+        <div class="gap-connector-arrow">↓</div>
+        <div class="gap-connector-text">With exploration collapsed, the most complex features — agents — are never learned or deployed, regardless of their potential.</div>
+      </div>
+
+      <!-- GAP 04 -->
+      <div class="gap-row">
+        <div class="gap-spine">
+          <div class="gap-dot">04</div>
+        </div>
+        <div class="gap-card">
+          <div class="gap-title">Agent Gap</div>
+          <div class="gap-body">Despite initial excitement, enterprise users are not finding ways to implement agents in practice. One of the most hyped AI features has become one of the least used.</div>
+          <div class="gap-quote">"That was the biggest, by far, the most exciting thing... that I've completely dropped out. It's so complicated."</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PART 3: THE SOLUTION -->
+  <div class="content-section">
+    <div class="sec-label">Part 3 — The Solution</div>
+    <h2 class="sec-heading">Picking the Solution that Fits Your Business</h2>
+    <p class="content-p">
+      As the base technology becomes commoditized, AI companies face a key strategic decision: deepen customer relationships or move up the value chain. Both paths lead away from the trap — but through very different mechanisms.
+    </p>
+
+    <div class="solution-num">PATH 01</div>
+    <div class="solution-title">Deepen Customer Relationships</div>
+    <div class="solution-body">For builders selling to large enterprises, increasing customer stickiness is often the most effective strategy. Customer proficiency lags behind the technology's capability — shrink that gap and embed into how the company actually works.</div>
+    <div class="tactic-pills">
+      <div class="tactic-pill"><strong>Custom implementation matters at scale.</strong> Meeting customers where they are beats rigid products in regulated or operationally complex environments.</div>
+      <div class="tactic-pill"><strong>Platforms beat point solutions.</strong> End-to-end integration across workflows protects renewals by increasing switching costs.</div>
+      <div class="tactic-pill"><strong>Translate efficiency gains into operational drivers.</strong> Domain-specific tools outperform generic copilots because they encode nuance competitors struggle to replicate.</div>
+    </div>
+
+    <!-- VISIBILITY SPOTLIGHT -->
+    <div class="visibility-block">
+      <div class="visibility-header">
+        <div class="visibility-kicker">Key Unlock — Earn Trust Through Visibility</div>
+        <div class="visibility-tag">Path 01</div>
+      </div>
+      <div class="visibility-body">
+        <div class="visibility-headline">The industry perceives a false tradeoff between control and agency. Visibility resolves it.</div>
+        <p class="visibility-p">
+          Visibility does not change what AI systems can do, but it determines whether users trust them enough to deploy them in higher-stakes, more valuable contexts. In this sense, <strong>trust acts as a gating mechanism</strong>: without it, products remain confined to the lower-left quadrant of the AI Value Matrix; with it, they can expand into more integrated and strategically important roles.
+        </p>
+        <div class="visibility-tactics">
+          <div class="vis-tactic">
+            <div class="vis-tactic-title">Allow incremental adoption steps</div>
+            <div class="vis-tactic-body">Users will be more likely to adopt if they can build confidence as they set up individual parts of a workflow and verify its accuracy as they progress.</div>
+          </div>
+          <div class="vis-tactic">
+            <div class="vis-tactic-title">Offer real-time performance and permission dashboards</div>
+            <div class="vis-tactic-body">When users can easily track performance, they will be more likely to trust what they have built. Make setting up guardrails seamless.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-num">PATH 02</div>
+    <div class="solution-title">Move Up the Value Chain</div>
+    <div class="solution-body">The more ambitious but potentially more rewarding path is to move beyond efficiency altogether. Companies that succeed here access or create value others cannot easily replicate. This strategy works best for players with a genuine data advantage.</div>
+    <div class="tactic-pills">
+      <div class="tactic-pill"><strong>Generate entirely new datasets.</strong> Traditionally non-digitized data will become more valuable as AI interfaces with the physical world.</div>
+      <div class="tactic-pill"><strong>Build on customer data.</strong> The most clean, protected data exists behind corporate firewalls.</div>
+      <div class="tactic-pill"><strong>Build in prediction and decision-making.</strong> Tools that initiate and improve work — not just accelerate it — operate at a higher level of value.</div>
+      <div class="tactic-pill"><strong>Offer hyper-personalization.</strong> Context-aware systems tailored to an organization's specific risks and goals create enormous upside.</div>
+    </div>
+
+    <h2 class="sec-heading" style="margin-top:2.5rem;">Mapping the Value Landscape</h2>
+    <p class="content-p">Figure 1 shows how these strategies diverge. The AI Value Matrix maps products by the importance of the value they create and how embedded they become in customer workflows. While efficiency tools dominate the early market, advantage compounds as AI systems move toward deeper integration and more transformational outcomes. The most enduring impact of AI will not come from marginal efficiency gains, but from applications that enable genuinely new outcomes. As efficiency advantages commoditize, the opportunity, and perhaps responsibility, for builders is to aim higher.</p>
+    <p class="content-p">While the AI Value Matrix maps the potential value and integration of a product, in practice, adoption is constrained by a trust ceiling. Most AI systems remain confined to lower-stakes applications, not because of their capabilities, but because users lack sufficient visibility to trust them in higher-stakes contexts. As a result, movement toward more integrated and strategically important use cases depends not only on improving capabilities, but on increasing trust through visibility.</p>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="content-section">
+    <div class="sec-label">Conclusion</div>
+    <h2 class="sec-heading">What Happens Next</h2>
+    <p class="content-p">
+      Most corporate buyers are in an extended testing phase, experimenting with multiple tools. Over the next year, companies will consolidate to only the tools that best fit their needs. Startups have limited time to prove real, differentiated value.
+    </p>
+    <p class="content-p">
+      <strong>The sales pitch that gets a product in the door will not be the strategy that sustains it.</strong> Companies that fail to embed themselves deeply in workflows or generate defensible data advantages should prepare to compete for the smallest margin.
+    </p>
+    <div class="callout">
+      The most enduring impact of AI will not come from marginal efficiency gains, but from applications that enable genuinely new outcomes. As efficiency advantages commoditize, the opportunity — and perhaps responsibility — for builders is to aim higher.
+    </div>
+  </div>
+
+  <!-- AI DISCLOSURE -->
+  <div class="disclosure">
+    AI Disclosure: Generative AI tools were used in a limited, supporting role during this project, including transcription of interviews and drafting to assist with editing and clarity. All analysis and conclusions are my own.
+  </div>
+
+  <footer>
+    <div class="ft-l">&copy; 2026 Katie</div>
+    <div class="ft-r">
+      <a href="https://www.linkedin.com/in/katiewood2015/" target="_blank">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

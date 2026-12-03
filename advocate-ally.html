@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advocate Ally — Court Report Reviewer | Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --lime: #93C572;
+    --lime-l: #d4edbc;
+    --lime-d: #5a8f3e;
+    --aa-dark: #1e3a2f;
+    --aa-accent: #3a7d5a;
+    --aa-light: #d9eecd;
+    --aa-mid: #a8d4b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 3rem; max-width: 1080px; margin: 0 auto;
+  }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  /* ── PROJECT HERO ── */
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; font-weight: 500;
+    color: var(--light); letter-spacing: .1em;
+    margin-bottom: 1rem;
+  }
+  .proj-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; line-height: 1.2;
+    margin-bottom: 1rem; letter-spacing: -.02em;
+  }
+  .proj-subtitle {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--mid); max-width: 640px;
+    line-height: 1.7; margin-bottom: 2rem;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag {
+    background: var(--aa-light);
+    color: var(--aa-dark);
+    font-size: .7rem; font-weight: 600;
+    padding: .35rem .85rem; border-radius: 100px;
+    letter-spacing: .03em;
+  }
+  .proj-cta {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--aa-dark); color: #fff;
+    padding: .85rem 1.75rem; border-radius: 10px;
+    text-decoration: none; font-size: .85rem; font-weight: 500;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .proj-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,58,47,.3);
+  }
+
+  /* ── MISSION BANNER ── */
+  .mission-banner {
+    margin: 2rem 0 4rem;
+    background: var(--aa-dark);
+    border-radius: 18px;
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .mission-stat {
+    text-align: center;
+  }
+  .mission-stat-value {
+    font-family: 'Lora', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--aa-mid);
+    line-height: 1.1;
+    margin-bottom: .4rem;
+  }
+  .mission-stat-label {
+    font-size: .78rem;
+    font-weight: 400;
+    color: rgba(255,255,255,.6);
+    line-height: 1.5;
+  }
+  .mission-divider {
+    width: 1px;
+    background: rgba(255,255,255,.12);
+    align-self: stretch;
+    margin: auto 0;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem; font-weight: 500;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--lime-d); margin-bottom: 1.5rem;
+  }
+  .sec-heading {
+    font-family: 'Lora', serif;
+    font-size: 1.5rem; font-weight: 600;
+    margin-bottom: 1.25rem; line-height: 1.35;
+  }
+
+  /* ── CONTENT SECTIONS ── */
+  .content-section {
+    padding: 3rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .content-p {
+    font-size: .95rem; font-weight: 300;
+    line-height: 1.85; color: var(--mid);
+    margin-bottom: 1rem; max-width: 720px;
+  }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+
+  /* ── CRITERIA GRID ── */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .criterion-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-left: 3px solid var(--aa-accent);
+  }
+  .criterion-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem; font-weight: 600;
+    color: var(--aa-accent);
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .criterion-title {
+    font-size: .92rem; font-weight: 600;
+    margin-bottom: .5rem;
+  }
+  .criterion-text {
+    font-size: .82rem; font-weight: 300;
+    color: var(--mid); line-height: 1.65;
+  }
+
+  /* ── DEMO BLOCK ── */
+  .demo-wrap {
+    margin-top: 2rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .demo-header {
+    background: var(--aa-dark);
+    padding: .75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .demo-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.25);
+  }
+  .demo-header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    color: rgba(255,255,255,.5);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+  .demo-body { padding: 2rem; }
+  .demo-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: start;
+  }
+  .demo-row:last-child { margin-bottom: 0; }
+  .demo-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--light); padding-top: .2rem;
+    text-align: right;
+  }
+  .demo-bubble {
+    background: #f4f4f2;
+    border-radius: 0 12px 12px 12px;
+    padding: .9rem 1.1rem;
+    font-size: .85rem; font-weight: 300;
+    color: var(--ink); line-height: 1.65;
+    font-style: italic;
+  }
+  .demo-bubble.response {
+    background: var(--aa-light);
+    border-radius: 12px 0 12px 12px;
+  }
+  .demo-bubble strong { font-weight: 500; }
+
+  /* ── GUARDRAILS ── */
+  .guardrails-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin-top: 2rem;
+  }
+  .guardrail {
+    background: #fff8f8;
+    border: 1px solid #f5d0d0;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+  }
+  .guardrail-x {
+    color: #c94545;
+    font-size: .75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: .15rem;
+  }
+  .guardrail-text {
+    font-size: .82rem; font-weight: 300;
+    color: var(--mid); line-height: 1.6;
+  }
+  .guardrail-text strong { font-weight: 500; color: var(--ink); }
+
+  /* ── DESIGN DECISIONS TABLE ── */
+  .decisions-grid { display: grid; gap: 0; margin-top: 2rem; }
+  .decision-row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .decision-row:last-child { border-bottom: none; }
+  .decision-label { font-size: .82rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
+  .decision-text { font-size: .88rem; font-weight: 300; color: var(--mid); line-height: 1.75; }
+
+  /* ── ROADMAP STEPS ── */
+  .roadmap-steps {
+    display: flex; flex-direction: column;
+    gap: 0; margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  .roadmap-step {
+    display: flex; align-items: flex-start;
+    gap: 1.25rem; padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+  .roadmap-step:last-child { border-bottom: none; }
+  .roadmap-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem; font-weight: 600;
+    color: var(--aa-accent);
+    background: var(--aa-light);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: .1rem;
+  }
+  .roadmap-text {
+    font-size: .88rem; font-weight: 300;
+    color: var(--mid); line-height: 1.65;
+    padding-top: .1rem;
+  }
+  .roadmap-text strong { font-weight: 500; color: var(--ink); }
+
+  /* ── STAKEHOLDERS ── */
+  .stakeholders-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .stakeholder-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .stakeholder-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .58rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--aa-accent); margin-bottom: .5rem;
+  }
+  .stakeholder-name {
+    font-size: .85rem; font-weight: 500; line-height: 1.4;
+  }
+
+  /* ── WHAT'S NEXT ── */
+  .next-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.25rem; margin-top: 2rem;
+  }
+  .next-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color .15s, transform .15s;
+  }
+  .next-card:hover { border-color: var(--aa-accent); transform: translateY(-2px); }
+  .next-card-title { font-size: .88rem; font-weight: 600; margin-bottom: .5rem; }
+  .next-card-text { font-size: .82rem; font-weight: 300; color: var(--mid); line-height: 1.65; }
+
+  /* ── METRICS ── */
+  .metrics-row {
+    display: flex; gap: 1.25rem; margin-top: 2rem; flex-wrap: wrap;
+  }
+  .metric-chip {
+    background: var(--aa-light);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .metric-arrow { color: var(--aa-accent); font-size: 1.1rem; font-weight: 700; }
+  .metric-text { font-size: .85rem; font-weight: 400; color: var(--aa-dark); line-height: 1.4; }
+
+  /* ── GPT SCREENSHOT MOCKUP ── */
+  .gpt-mockup-wrap {
+    margin: 2rem 0 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .gpt-window {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .gpt-chrome {
+    background: #202123;
+    padding: .6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .gpt-chrome-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .gpt-chrome-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .72rem; font-weight: 500;
+    color: rgba(255,255,255,.6);
+    margin: 0 auto;
+  }
+  .gpt-body { padding: 1.5rem; background: #fff; }
+  .gpt-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem .5rem;
+  }
+  .gpt-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  .gpt-welcome-text {
+    font-size: .82rem; color: var(--ink);
+    line-height: 1.65; max-width: 300px;
+  }
+  .gpt-byline { font-size: .7rem; color: var(--light); margin-top: .6rem; }
+  .gpt-convo { display: flex; flex-direction: column; gap: .75rem; }
+  .gpt-user-msg {
+    align-self: flex-end;
+    background: #f4f4f4;
+    border-radius: 14px 14px 3px 14px;
+    padding: .7rem 1rem;
+    font-size: .8rem; color: var(--ink);
+    max-width: 85%;
+    font-style: italic;
+  }
+  .gpt-response { font-size: .78rem; color: var(--ink); line-height: 1.65; }
+  .gpt-response-line { font-size: .76rem; color: var(--mid); font-style: italic; margin-bottom: .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+  .gpt-section-title { font-size: .8rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; display: flex; align-items: center; gap: .3rem; }
+  .gpt-bullet { font-size: .76rem; color: var(--mid); line-height: 1.6; padding-left: 1rem; position: relative; margin-bottom: .25rem; }
+  .gpt-bullet::before { content: '•'; position: absolute; left: 0; color: var(--aa-accent); }
+  .gpt-sub-bullet { font-size: .73rem; color: var(--mid); line-height: 1.55; padding-left: 1.75rem; position: relative; margin-bottom: .2rem; }
+  .gpt-sub-bullet::before { content: '◦'; position: absolute; left: .9rem; color: var(--light); }
+  .gpt-section-gap { margin-top: .85rem; }
+
+  /* ── AI DISCLOSURE ── */
+  .disclosure {
+    margin-top: 3rem; padding: 1.25rem 1.5rem;
+    background: var(--lime-l); border-radius: 10px;
+    font-size: .78rem; color: var(--lime-d);
+    line-height: 1.6; font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0; display: flex;
+    justify-content: space-between; align-items: center;
+    margin-top: 4rem;
+  }
+  .ft-l { font-size: .75rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .75rem; color: var(--mid); text-decoration: none; }
+  .ft-r a:hover { color: var(--ink); }
+
+  /* ── ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+  .d4 { animation-delay: .4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .gpt-mockup-wrap { grid-template-columns: 1fr; margin-bottom: 2rem; }
+    .mission-banner { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 1.25rem; }
+    .mission-divider { width: 100%; height: 1px; margin: 0; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .guardrails-grid { grid-template-columns: 1fr; }
+    .stakeholders-row { grid-template-columns: 1fr 1fr; }
+    .decision-row { grid-template-columns: 1fr; gap: .75rem; }
+    .next-grid { grid-template-columns: 1fr; }
+    .metrics-row { flex-direction: column; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .ft-r { flex-wrap: wrap; justify-content: center; }
+  }
+  @media (max-width: 420px) {
+    .logo { font-size: 1rem; }
+    .stakeholders-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- PROJECT HERO -->
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 04</div>
+    <h1 class="proj-title">Advocate Ally</h1>
+    <p class="proj-subtitle">
+      A Custom GPT that delivers line-specific, standards-based feedback on CASA volunteer court reports — helping supervisors reduce editing time and empower volunteers to write better reports the first time.
+    </p>
+    <div class="proj-tags">
+      <span class="proj-tag">Custom GPT</span>
+      <span class="proj-tag">Prompt Design</span>
+      <span class="proj-tag">Social Impact</span>
+    </div>
+  </div>
+
+  <!-- GPT SCREENSHOT MOCKUPS -->
+  <div class="gpt-mockup-wrap fade d1">
+
+    <!-- Welcome screen -->
+    <div class="gpt-window">
+      <div class="gpt-chrome">
+        <div class="gpt-chrome-dot" style="background:#e85d5d;"></div>
+        <div class="gpt-chrome-dot" style="background:#e8c45d;"></div>
+        <div class="gpt-chrome-dot" style="background:#5de870;"></div>
+        <div class="gpt-chrome-title">Advocate Ally</div>
+      </div>
+      <div class="gpt-body">
+        <div class="gpt-welcome">
+          <div class="gpt-icon">⬡</div>
+          <div class="gpt-welcome-text">
+            Hi there! I'm your CASA Report Reviewer Assistant. Paste a line or section from a volunteer's court report, and I'll provide line-specific feedback focused on objectivity, clarity, and accuracy — all based on CASA guidelines.
+          </div>
+          <div class="gpt-byline">By Katie Wood</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sample interaction -->
+    <div class="gpt-window">
+      <div class="gpt-chrome">
+        <div class="gpt-chrome-dot" style="background:#e85d5d;"></div>
+        <div class="gpt-chrome-dot" style="background:#e8c45d;"></div>
+        <div class="gpt-chrome-dot" style="background:#5de870;"></div>
+        <div class="gpt-chrome-title">Advocate Ally</div>
+      </div>
+      <div class="gpt-body">
+        <div class="gpt-convo">
+          <div class="gpt-user-msg">"The foster mom seems nice and I think the child is doing well in school"</div>
+          <div class="gpt-response">
+            <div class="gpt-response-line">Line: "The foster mom seems nice and I think the child is doing well in school."</div>
+            <div class="gpt-section-title">🔍 Objectivity Concerns</div>
+            <div class="gpt-bullet">"Seems nice" is subjective — based on opinion, not observable fact.</div>
+            <div class="gpt-bullet">"I think" should not appear in court reports. The CASA should remain "invisible" and avoid personal pronouns.</div>
+            <div class="gpt-bullet">"Doing well" is vague and lacks specific, attributable information.</div>
+            <div class="gpt-section-title gpt-section-gap">📝 Suggestions for Revision</div>
+            <div class="gpt-bullet">Specific observed behaviors demonstrating the foster parent's interactions with the child.</div>
+            <div class="gpt-bullet">Attributable educational information, such as:
+              <div class="gpt-sub-bullet">Teacher statements (include date and source)</div>
+              <div class="gpt-sub-bullet">Grades or report card data</div>
+              <div class="gpt-sub-bullet">Academic supports in place</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="content-section fade d2">
+    <div class="sec-label">Overview</div>
+    <h2 class="sec-heading">A high-stakes task that was eating supervisor time</h2>
+    <p class="content-p">
+      CASA volunteers are assigned to spend time with foster youth and write court reports that inform judges' placement decisions. The problem: <strong>volunteers lack experience writing for court</strong>. Reports arrive full of subjective language, informal phrasing, and gaps in required information — requiring multiple rounds of time-intensive edits from supervisors before they meet legal and professional standards.
+    </p>
+    <p class="content-p">
+      This task is critical but entirely rules-based. Supervisors aren't exercising unique judgment when they flag "I think the child is happy" — they're applying a consistent writing standard that exists in CASA's manual. That's exactly what a well-prompted GPT can do, freeing supervisors for the work only they can do: coaching volunteers, managing escalations, and building relationships with families.
+    </p>
+  </div>
+
+  <!-- HOW IT WORKS + DEMO -->
+  <div class="content-section">
+    <div class="sec-label">How it works</div>
+    <h2 class="sec-heading">Paste a report. Get line-specific feedback.</h2>
+    <p class="content-p">
+      Advocate Ally is designed for simplicity. An advocate supervisor pastes a draft court report into the chat and receives structured feedback — no setup, no prompting required.
+    </p>
+
+    <div class="demo-wrap">
+      <div class="demo-header">
+        <div class="demo-dot"></div>
+        <div class="demo-dot"></div>
+        <div class="demo-dot"></div>
+        <div class="demo-header-label">Live Example</div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-row">
+          <div class="demo-role">Volunteer</div>
+          <div class="demo-bubble">"The foster mom seems nice and I think the child is doing well in school."</div>
+        </div>
+        <div class="demo-row">
+          <div class="demo-role">Ally</div>
+          <div class="demo-bubble response">
+            <strong>Objectivity issue:</strong> "Seems nice" and "I think" are subjective — court reports must reflect observed facts, not impressions or opinions. Consider rewriting with specific, documented evidence. For example: <em>"The foster mother ensures the child attends all school meetings and submitted recent report cards showing satisfactory progress."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="content-p" style="margin-top: 1.5rem;">
+      Note: Advocate Ally is deliberately trained <strong>not to infer missing facts</strong>. If information is unclear or incomplete, it will prompt the volunteer to clarify rather than fill in the gaps itself.
+    </p>
+  </div>
+
+  <!-- REVIEW CRITERIA -->
+  <div class="content-section">
+    <div class="sec-label">Review Framework</div>
+    <h2 class="sec-heading">Four dimensions. Every line.</h2>
+    <div class="criteria-grid">
+      <div class="criterion-card">
+        <div class="criterion-num">01</div>
+        <div class="criterion-title">Objectivity</div>
+        <div class="criterion-text">Flags opinions, assumptions, and subjective language. Phrases like "seems like," "probably," "I feel," or "I think" are always caught and revised.</div>
+      </div>
+      <div class="criterion-card">
+        <div class="criterion-num">02</div>
+        <div class="criterion-title">Thoroughness</div>
+        <div class="criterion-text">Identifies missing information (placement, education, well-being) and asks clarifying questions to prompt detail — never fills in gaps independently.</div>
+      </div>
+      <div class="criterion-card">
+        <div class="criterion-num">03</div>
+        <div class="criterion-title">Accuracy</div>
+        <div class="criterion-text">Uses only the report and the CASA writing manual. Flags contradictions and asks volunteers to confirm or correct — never infers or invents.</div>
+      </div>
+      <div class="criterion-card">
+        <div class="criterion-num">04</div>
+        <div class="criterion-title">Clarity &amp; Tone</div>
+        <div class="criterion-text">Ensures language is formal, clear, and court-appropriate. Replaces informal or emotional phrasing with neutral, specific language.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUARDRAILS -->
+  <div class="content-section">
+    <div class="sec-label">Hard Guardrails</div>
+    <h2 class="sec-heading">What Advocate Ally will never do</h2>
+    <p class="content-p">Because these reports inform court decisions about children's lives, the model is built around strict constraints.</p>
+    <div class="guardrails-grid">
+      <div class="guardrail">
+        <div class="guardrail-x">NO</div>
+        <div class="guardrail-text"><strong>Hallucination.</strong> Never adds or suggests new facts, even when context implies them.</div>
+      </div>
+      <div class="guardrail">
+        <div class="guardrail-x">NO</div>
+        <div class="guardrail-text"><strong>Assumptions.</strong> Asks for clarification when something is unclear — never guesses.</div>
+      </div>
+      <div class="guardrail">
+        <div class="guardrail-x">NO</div>
+        <div class="guardrail-text"><strong>Full rewrites.</strong> Provides suggestions or model phrases only; does not compose sections.</div>
+      </div>
+      <div class="guardrail">
+        <div class="guardrail-x">NO</div>
+        <div class="guardrail-text"><strong>Legal interpretation.</strong> Flags safety or legal concerns for supervisor review — does not analyze them.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- METRICS -->
+  <div class="content-section">
+    <div class="sec-label">Metrics for Success</div>
+    <h2 class="sec-heading">How we'd know it's working</h2>
+    <div class="metrics-row">
+      <div class="metric-chip">
+        <div class="metric-arrow">↓</div>
+        <div class="metric-text">Time supervisors spend on each report review</div>
+      </div>
+      <div class="metric-chip">
+        <div class="metric-arrow">↓</div>
+        <div class="metric-text">Revision rounds per volunteer report</div>
+      </div>
+      <div class="metric-chip">
+        <div class="metric-arrow">↑</div>
+        <div class="metric-text">Advocate supervisor adoption rate over time</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANGE MANAGEMENT -->
+  <div class="content-section">
+    <div class="sec-label">Rollout Strategy</div>
+    <h2 class="sec-heading">Adoption by design, not mandate</h2>
+    <p class="content-p">While this technology could be really impactful to the CASA organization, introducing AI into a sensitive, legally adjacent workflow comes with a lot of risk. In addition to my Custom GPT MVP, I developed a rollout strategy with those risks and the change management required in mind. The rollout is designed to build trust before scale.</p>
+    <div class="roadmap-steps">
+      <div class="roadmap-step">
+        <div class="roadmap-num">1</div>
+        <div class="roadmap-text"><strong>Sign a BAA with OpenAI</strong> to protect highly personal user data. Consult with legal and data teams to ensure proper data handling before any pilot.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">2</div>
+        <div class="roadmap-text"><strong>Pilot with a small group</strong> of advocate supervisors in one region to gather early signal before broader rollout.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">3</div>
+        <div class="roadmap-text"><strong>Onboarding session + office hours</strong> to build comfort with the tool and gather qualitative feedback on what's working.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">4</div>
+        <div class="roadmap-text"><strong>Feedback form + weekly listening sessions</strong> to surface issues early and signal to supervisors that their input shapes the product.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">5</div>
+        <div class="roadmap-text"><strong>Scale regionally</strong> while incorporating feedback from the pilot cohort into the prompt and workflow.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">6</div>
+        <div class="roadmap-text"><strong>Integrate the GPT link</strong> into CASA's internal toolkit and learning platforms so it becomes part of the standard workflow.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-num">7</div>
+        <div class="roadmap-text"><strong>Assign a point person</strong> to review outputs monthly for accuracy and update the prompt as CASA guidelines evolve.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAKEHOLDERS -->
+  <div class="content-section">
+    <div class="sec-label">Stakeholders</div>
+    <h2 class="sec-heading">Who this touches</h2>
+    <div class="stakeholders-row">
+      <div class="stakeholder-card">
+        <div class="stakeholder-role">Direct User</div>
+        <div class="stakeholder-name">Advocate Supervisor</div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="stakeholder-role">Decision Maker</div>
+        <div class="stakeholder-name">Program Directors</div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="stakeholder-role">Secondhand User</div>
+        <div class="stakeholder-name">CASA Volunteer Trainers</div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="stakeholder-role">Oversight</div>
+        <div class="stakeholder-name">Legal &amp; Compliance Teams</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT'S NEXT -->
+  <div class="content-section">
+    <div class="sec-label">Roadmap</div>
+    <h2 class="sec-heading">What I'd build next</h2>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-card-title">Fine-tuned private model</div>
+        <div class="next-card-text">Train on a larger dataset of real, de-identified reports and feedback (pending a BAA with OpenAI) to improve precision and reduce generic suggestions.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Case management integration</div>
+        <div class="next-card-text">Integrate directly into CASA's case management software so supervisors don't need to copy-paste between tools — reducing friction to zero.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Quality metrics dashboard</div>
+        <div class="next-card-text">Track report quality scores over time, by volunteer or case type, to identify which volunteers need coaching and measure program-wide improvement.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Volunteer training mode</div>
+        <div class="next-card-text">A mode where the GPT tutors volunteers on how to revise flagged lines before submission — turning feedback into a learning moment, not just a correction.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI DISCLOSURE -->
+  <div class="disclosure">
+    AI Disclosure: This Custom GPT was designed and prompted with the assistance of AI tools. The prompt architecture, review framework, and guardrails were developed to reflect CASA's existing writing standards rather than general AI knowledge.
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft-l">&copy; 2026 Katie</div>
+    <div class="ft-r">
+      <a href="index.html">Portfolio</a>
+      <a href="#">LinkedIn ↗</a>
+      <a href="#">GitHub ↗</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

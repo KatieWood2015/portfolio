@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelligence Reporter | Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --lime: #93C572;
+    --lime-l: #d4edbc;
+    --lime-d: #5a8f3e;
+    --ir-dark: #0f2a38;
+    --ir-accent: #2a7fa0;
+    --ir-light: #d7edf8;
+    --ir-mid: #8dc4e0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; max-width: 1080px; margin: 0 auto; }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 500; color: var(--light); letter-spacing: .1em; margin-bottom: 1rem; }
+  .proj-title { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -.02em; }
+  .proj-subtitle { font-size: 1.1rem; font-weight: 300; color: var(--mid); max-width: 640px; line-height: 1.7; margin-bottom: 2rem; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag { background: var(--ir-light); color: var(--ir-dark); font-size: .7rem; font-weight: 600; padding: .35rem .85rem; border-radius: 100px; letter-spacing: .03em; }
+  .proj-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--ir-dark); color: #fff; padding: .85rem 1.75rem; border-radius: 10px; text-decoration: none; font-size: .85rem; font-weight: 500; transition: transform .15s, box-shadow .15s; }
+  .proj-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,42,56,.3); }
+
+  /* ── MAIN VISUAL: WORKFLOW + EMAIL ── */
+  .visual-wrap {
+    margin: 2rem 0 4rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* Lindy workflow */
+  .workflow-panel {
+    background: #f5f6fa;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .workflow-header {
+    background: var(--ir-dark);
+    padding: .75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .workflow-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .workflow-title { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: rgba(255,255,255,.5); letter-spacing: .1em; text-transform: uppercase; margin-left: auto; }
+  .workflow-body { padding: 1.25rem 1rem; }
+  .wf-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .wf-node {
+    background: var(--white);
+    border: 1px solid #dde0e8;
+    border-radius: 10px;
+    padding: .5rem .85rem;
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-align: center;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    line-height: 1.3;
+  }
+  .wf-node.trigger { background: #fff8e8; border-color: #e8d090; }
+  .wf-node.action { background: #edf5fb; border-color: #b8d8ec; }
+  .wf-node.send { background: #edf8f0; border-color: #a8d8b4; }
+  .wf-num { font-family: 'JetBrains Mono', monospace; font-size: .58rem; color: var(--light); margin-left: auto; flex-shrink: 0; }
+  .wf-arrow { width: 1px; height: 14px; background: #ccd0da; margin: 3px auto; }
+  .wf-icon { font-size: .85rem; flex-shrink: 0; }
+  .wf-branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .4rem;
+    margin-top: 3px;
+  }
+  .wf-branch {
+    background: #f0f0f5;
+    border: 1px solid #dde0e8;
+    border-radius: 8px;
+    padding: .35rem .5rem;
+    font-size: .63rem;
+    color: var(--mid);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* Gmail email mockup */
+  .email-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .email-chrome {
+    background: #f8f9fa;
+    border-bottom: 1px solid var(--border);
+    padding: .6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .email-chrome-dots { display: flex; gap: 5px; }
+  .email-chrome-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .gmail-label { font-family: 'DM Sans', sans-serif; font-size: .75rem; font-weight: 600; color: #d44638; margin-left: .25rem; }
+  .email-body { padding: 1.5rem; }
+  .email-subject { font-size: .95rem; font-weight: 600; color: var(--ink); margin-bottom: .75rem; line-height: 1.4; }
+  .email-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.25rem; }
+  .email-avatar { width: 28px; height: 28px; border-radius: 50%; background: #4285f4; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .email-from { font-size: .78rem; color: var(--mid); }
+  .email-date { font-size: .72rem; color: var(--light); margin-left: auto; }
+  .email-content { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+  .email-masthead { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+  .email-brain { font-size: 1.4rem; }
+  .email-masthead-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .email-week { font-size: .72rem; color: var(--mid); margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .email-section { margin-bottom: 1.1rem; }
+  .email-section-title { display: flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 700; color: var(--ink); margin-bottom: .5rem; }
+  .email-section-title .emoji { font-size: .9rem; }
+  .email-lead-headline { font-size: .8rem; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: .4rem; }
+  .email-lead-body { font-size: .75rem; color: var(--mid); line-height: 1.6; }
+  .email-score { display: inline-block; font-size: .7rem; font-weight: 600; color: var(--ir-accent); margin-top: .4rem; }
+  .email-divider { border: none; border-top: 1px solid var(--border); margin: .75rem 0; }
+  .email-comp-name { font-size: .78rem; font-weight: 600; color: var(--ink); margin-bottom: .3rem; }
+  .email-bullet { font-size: .72rem; color: var(--mid); line-height: 1.55; padding-left: .9rem; position: relative; margin-bottom: .2rem; }
+  .email-bullet::before { content: '•'; position: absolute; left: 0; color: var(--ir-accent); }
+  .email-fade { background: linear-gradient(to bottom, transparent, var(--white)); height: 40px; margin-top: -40px; position: relative; }
+
+  /* ── CONTENT SECTIONS ── */
+  .content-section { padding: 3rem 0; border-top: 1px solid var(--border); }
+  .sec-label { font-family: 'JetBrains Mono', monospace; font-size: .65rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; color: var(--lime-d); margin-bottom: 1.5rem; }
+  .sec-heading { font-family: 'Lora', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.25rem; line-height: 1.35; }
+  .content-p { font-size: .95rem; font-weight: 300; line-height: 1.85; color: var(--mid); margin-bottom: 1rem; max-width: 720px; }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+
+  /* ── PIPELINE STEPS ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    row-gap: .75rem;
+  }
+  .pipeline-step {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .75rem 1.1rem;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    white-space: nowrap;
+  }
+  .pipeline-step .n { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: var(--ir-accent); font-weight: 600; }
+  .pipeline-arrow { color: var(--light); font-size: .75rem; padding: 0 .4rem; flex-shrink: 0; }
+
+  /* ── DESIGN DECISIONS ── */
+  .decisions-grid { display: grid; gap: 0; margin-top: 2rem; }
+  .decision-row { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); align-items: start; }
+  .decision-row:last-child { border-bottom: none; }
+  .decision-label { font-size: .82rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
+  .decision-text { font-size: .88rem; font-weight: 300; color: var(--mid); line-height: 1.75; }
+
+  /* ── VS ── */
+  .vs-block { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 2.5rem; margin-top: 2rem; }
+  .vs-title { font-family: 'Lora', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 1.5rem; }
+  .vs-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+  .vs-list li { font-size: .88rem; font-weight: 300; color: var(--mid); line-height: 1.6; padding-left: 1.5rem; position: relative; }
+  .vs-list li::before { content: '✕'; position: absolute; left: 0; color: #d4565e; font-weight: 600; font-size: .75rem; top: .15rem; }
+
+  /* ── NEXT ── */
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+  .next-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: border-color .15s, transform .15s; }
+  .next-card:hover { border-color: var(--ir-accent); transform: translateY(-2px); }
+  .next-card-title { font-size: .88rem; font-weight: 600; margin-bottom: .5rem; }
+  .next-card-text { font-size: .82rem; font-weight: 300; color: var(--mid); line-height: 1.65; }
+
+  .disclosure { margin-top: 3rem; padding: 1.25rem 1.5rem; background: var(--lime-l); border-radius: 10px; font-size: .78rem; color: var(--lime-d); line-height: 1.6; font-style: italic; }
+  footer { border-top: 1px solid var(--border); padding: 2.5rem 0; display: flex; justify-content: space-between; align-items: center; margin-top: 4rem; }
+  .ft-l { font-size: .75rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .75rem; color: var(--mid); text-decoration: none; }
+  .ft-r a:hover { color: var(--ink); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; }
+  .d2 { animation-delay: .2s; }
+  .d3 { animation-delay: .3s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .visual-wrap { grid-template-columns: 1fr; margin-bottom: 2rem; }
+    .pipeline { gap: .5rem; }
+    .pipeline-step { white-space: normal; font-size: .72rem; }
+    .decision-row { grid-template-columns: 1fr; gap: .75rem; }
+    .next-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .ft-r { flex-wrap: wrap; justify-content: center; }
+  }
+  @media (max-width: 420px) {
+    .logo { font-size: 1rem; }
+    .pipeline-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 05</div>
+    <h1 class="proj-title">Intelligence Reporter</h1>
+    <p class="proj-subtitle">
+      A Lindy agent that monitors five direct API competitors every Monday morning, synthesizes findings through a product growth lens, scores every signal by sales relevance, and delivers an actionable brief by email.
+    </p>
+    <div class="proj-tags">
+      <span class="proj-tag">Lindy</span>
+      <span class="proj-tag">Claude</span>
+      <span class="proj-tag">Agents</span>
+    </div>
+    <a href="https://chat.lindy.ai/katharina-ringss-workspace/lindy/api-growth-intelligence-brief-69a1a2f858163a1db99cbb95/tasks" target="_blank" class="proj-cta">
+      View in Lindy ↗
+    </a>
+  </div>
+
+  <!-- WORKFLOW + EMAIL VISUAL -->
+  <div class="visual-wrap fade d1">
+
+    <!-- Lindy Workflow -->
+    <div class="workflow-panel">
+      <div class="workflow-header">
+        <div class="workflow-dot" style="background:#e85d5d;"></div>
+        <div class="workflow-dot" style="background:#e8c45d;"></div>
+        <div class="workflow-dot" style="background:#5de870;"></div>
+        <div class="workflow-title">Lindy Workflow</div>
+      </div>
+      <div class="workflow-body">
+        <div class="wf-step">
+          <div class="wf-node trigger"><span class="wf-icon">⏰</span> Every Monday 6:30am</div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node action"><span class="wf-icon">📋</span> Check Previous Week's Actions</div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node action"><span class="wf-icon">🔍</span> Research OpenAI API <span class="wf-num">1</span></div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node action"><span class="wf-icon">🔍</span> Research Google Vertex AI <span class="wf-num">2</span></div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node action"><span class="wf-icon">🔍</span> Research Cohere <span class="wf-num">3</span></div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node action"><span class="wf-icon">🔍</span> Research Mistral <span class="wf-num">4</span></div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node action"><span class="wf-icon">🔍</span> Research AWS Bedrock <span class="wf-num">5</span></div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node action"><span class="wf-icon">🔍</span> Developer Sentiment &amp; News <span class="wf-num">6</span></div>
+          <div class="wf-arrow"></div>
+          <div class="wf-node send"><span class="wf-icon">✉️</span> Send Weekly Brief</div>
+          <div class="wf-arrow" style="height:8px;"></div>
+          <div class="wf-branches">
+            <div class="wf-branch">After email sent</div>
+            <div class="wf-branch">After reply received</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gmail Email Mockup -->
+    <div class="email-panel">
+      <div class="email-chrome">
+        <div class="email-chrome-dots">
+          <div class="email-chrome-dot" style="background:#e85d5d;"></div>
+          <div class="email-chrome-dot" style="background:#e8c45d;"></div>
+          <div class="email-chrome-dot" style="background:#5de870;"></div>
+        </div>
+        <div class="gmail-label">Gmail</div>
+      </div>
+      <div class="email-body">
+        <div class="email-subject">API Growth Intelligence Brief — Week of Feb 23, 2026</div>
+        <div class="email-meta">
+          <div class="email-avatar">K</div>
+          <div class="email-from">Katie Wood &lt;katiewood2015@gmail.com&gt;</div>
+          <div class="email-date">Mon, Mar 2, 5:32 AM</div>
+        </div>
+        <div class="email-content">
+          <div class="email-masthead">
+            <div class="email-brain">🧠</div>
+            <div class="email-masthead-title">API Growth Intelligence Brief</div>
+          </div>
+          <div class="email-week">Week of Feb 23, 2026 &nbsp;|&nbsp; Prepared by Lindy for Anthropic API Team</div>
+
+          <div class="email-section">
+            <div class="email-section-title"><span class="emoji">🎯</span> Lead Finding</div>
+            <div class="email-lead-headline">OpenAI's GPT-5.1 Retirement &amp; File API Brittleness Create Developer Friction — Opportunity for Claude Stability Positioning</div>
+            <div class="email-lead-body">OpenAI is retiring GPT-5.1 models on March 11, 2026, forcing developers to migrate to GPT-5.2, which developers report as "far worse" for coding and reasoning tasks. Simultaneously, the February 2026 input_file API update introduced critical bugs. This creates a window for Anthropic to position Claude as the stable, non-deprecated alternative.</div>
+            <div class="email-score">Relevance Score: 9/10</div>
+          </div>
+
+          <hr class="email-divider">
+
+          <div class="email-section">
+            <div class="email-section-title"><span class="emoji">📊</span> Competitor Updates</div>
+            <div class="email-comp-name">OpenAI API</div>
+            <div class="email-bullet"><strong>What changed:</strong> GPT-5.1 models retiring March 11, 2026. February input_file API introduced critical bugs.</div>
+            <div class="email-bullet"><strong>Growth lever:</strong> Developer retention — stability &amp; trust</div>
+            <div class="email-comp-name" style="margin-top:.6rem;">Google Vertex AI</div>
+            <div class="email-bullet"><strong>What changed:</strong> Gemini 2.0 Flash-Lite GA with 50% cost reduction vs. 1.5 Flash.</div>
+            <div class="email-bullet"><strong>Growth lever:</strong> Pricing — cost-sensitive enterprise segments</div>
+          </div>
+        </div>
+        <div class="email-fade"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="content-section fade d2">
+    <div class="sec-label">Overview</div>
+    <h2 class="sec-heading">Competitive intelligence that's already filtered for you</h2>
+    <p class="content-p">
+      A PM on an enterprise API growth team spends real time each week scanning competitor changelogs, developer forums, and press releases — most of which don't matter. Intelligence Reporter eliminates that scan. <strong>Every Monday at 6:30am, it researches five direct API competitors</strong>, synthesizes findings through a product growth lens, and delivers a scored, actionable brief to your inbox before the week starts.
+    </p>
+    <p class="content-p">
+      The prototype is scoped tightly to a B2B enterprise API PM context — a deliberate design choice to compensate for the lack of internal company data, and to demonstrate what the tool would look like at a real company with real integrations.
+    </p>
+  </div>
+
+  <!-- DESIGN DECISIONS -->
+  <div class="content-section">
+    <div class="sec-label">Design Decisions</div>
+    <h2 class="sec-heading">Every choice has a reason</h2>
+    <div class="decisions-grid">
+      <div class="decision-row">
+        <div class="decision-label">Narrow scope</div>
+        <div class="decision-text">Prototyping without access to internal company data lowers output quality. Picking a specific role and company type sets context and lets the brief simulate enterprise-grade usefulness.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Relevance scoring rubric</div>
+        <div class="decision-text">Most competitive intel tools order signals by recency, not relevance. The model applies a scoring rubric before drafting the brief — so the lead finding is the most actionable signal, not just the newest.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Curated source list</div>
+        <div class="decision-text">Intelligence Reporter checks specific changelog URLs and developer communities (Hacker News, r/LocalLLaMA, Reddit) directly — catching SDK updates, documentation changes, and rate limit adjustments that never make press releases.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Growth lever tagging</div>
+        <div class="decision-text">Every bullet in the Competitor Updates section is tagged with the growth lever it affects, making the brief immediately actionable rather than just informative.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Action layer with role + urgency</div>
+        <div class="decision-text">Recommended actions include a field identifying who should act and on what timeline — so the brief can be forwarded directly rather than requiring interpretation.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Explicit "No action needed"</div>
+        <div class="decision-text">"No Action Needed" sections prevent unnecessary work and build trust. A brief that never says "nothing to do here" quickly loses credibility.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Feedback loop</div>
+        <div class="decision-text">After each brief, Lindy listens for an email reply with structured action statuses (done / investigating / skipped / carry forward). Those replies are saved to memory and incorporated into the following week's brief.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Optimized for the environment</div>
+        <div class="decision-text">Lindy was chosen because this use case aligns with its native strengths: scheduled triggers, web research, and multi-channel delivery. The tool choice shaped the design, not the other way around.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VS GOOGLE ALERTS -->
+  <div class="content-section">
+    <div class="sec-label">Comparison</div>
+    <h2 class="sec-heading">Intelligence Reporter vs. Google Alerts</h2>
+    <p class="content-p">A sophisticated Google Alert setup gets you roughly 70% of the way here. But Google Alerts fail to:</p>
+    <div class="vs-block">
+      <div class="vs-title">What Google Alerts can't do</div>
+      <ul class="vs-list">
+        <li>Synthesize findings across sources into a coherent, prioritized brief</li>
+        <li>Score and order signals by relevance to a specific team's focus area and experiment pipeline</li>
+        <li>Generate the objections and recommended actions layers</li>
+        <li>Detect cross-competitor patterns (e.g., multiple providers moving to usage-based pricing simultaneously)</li>
+        <li>Maintain a memory of prior weeks to surface trends over time</li>
+        <li>Adapt output based on feedback from the previous week's brief</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WHAT'S NEXT -->
+  <div class="content-section">
+    <div class="sec-label">Roadmap</div>
+    <h2 class="sec-heading">What I'd build next</h2>
+    <div class="next-grid">
+      <div class="next-card">
+        <div class="next-card-title">Sentiment sizing</div>
+        <div class="next-card-text">Quantify the volume and sentiment of developer signals to give a sense of impact — not just the finding, but how widely it's being discussed and how strongly.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Internal context integration</div>
+        <div class="next-card-text">Connect to internal data — current sprint focus, active experiments, UXR findings — so the brief can prioritize signals based on what the team is actually working on.</div>
+      </div>
+      <div class="next-card">
+        <div class="next-card-title">Sales enablement mode</div>
+        <div class="next-card-text">A variant brief customized to a specific prospect, industry, or deal stage — so the same competitive intel that informs product decisions also arms the sales team.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLOSURE -->
+  <div class="disclosure">
+    AI Disclosure: This agent was built with the assistance of Claude throughout the design and development process, including refining the prompt strategy, structuring the Lindy configuration, and drafting documentation.
+  </div>
+
+  <footer>
+    <div class="ft-l">&copy; 2026 Katie</div>
+    <div class="ft-r">
+      <a href="index.html">Portfolio</a>
+      <a href="#">LinkedIn ↗</a>
+      <a href="#">GitHub ↗</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
