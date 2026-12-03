@@ -115,7 +115,7 @@
   <div class="proj-hero fade">
     <div class="proj-num">PROJECT 09</div>
     <h1 class="proj-title">Resume Tailor</h1>
-    <p class="proj-subtitle">A reusable Google Apps Script that tailors my resume to a job description without letting AI write a single line of it. Every sentence comes from my own master resume. Claude only suggests what to cut, what to move up, and a few word swaps. I approve each one, and the script applies them to a fresh copy in Google Docs.</p>
+    <p class="proj-subtitle">A reusable Google Apps Script that tailors my resume to a job description without letting AI write a single line of it, or touch the formatting. Every sentence comes from my own master resume. Claude only suggests what to cut, what to move up, and a few word swaps. I approve each one, and the script applies them to a copy of the original Google Doc, so fonts and spacing stay exactly as designed.</p>
     <div class="proj-tags">
       <span class="proj-tag">Google Apps Script</span>
       <span class="proj-tag">Google Docs API</span>
@@ -147,10 +147,11 @@
 
   <div class="content-section fade d2">
     <div class="sec-label">Context</div>
-    <h2 class="sec-heading">Tailored, but never AI-written</h2>
+    <h2 class="sec-heading">My words, my layout</h2>
     <p class="content-p">Every application deserves a resume that speaks the role's language. AI is great at spotting what's relevant to a role. But when it rewrites the bullets too, the resume stops sounding like the person and starts sounding like everyone else.</p>
     <p class="content-p">So I drew a deliberate line. <strong>The AI never writes resume content.</strong> It curates words I already wrote: choosing which bullets stay, which lead, and where a single term should match the posting's vocabulary. Every accomplishment, number, and sentence is mine.</p>
-    <p class="content-p">That splits the work cleanly. Claude helps with the <strong>judgment</strong> about what's relevant. The script handles the <strong>mechanics</strong> of making the changes without breaking a carefully formatted Google Doc.</p>
+    <p class="content-p">There was a practical problem too. When I asked AI to produce the tailored resume itself, <strong>it kept breaking the formatting</strong>: fonts changed, line spacing drifted, and content no longer sat on the page the way I'd laid it out. Rebuilding a polished one-page resume from scratch is exactly what language models are bad at.</p>
+    <p class="content-p">So the script never rebuilds anything. It copies my original Google Doc and makes small, targeted edits inside it, so every font, spacing choice, and page break stays exactly as I designed it. Claude handles the <strong>judgment</strong> about what's relevant. The script handles the <strong>mechanics</strong>, without touching the layout.</p>
   </div>
 
   <div class="content-section fade d3">
@@ -172,6 +173,7 @@
       <thead><tr><th>Choice</th><th>Why it matters</th></tr></thead>
       <tbody>
         <tr><td>Human-authored by design</td><td>The script has no way to add text. It can only delete, reorder, and swap exact words, so every line in the final resume is one I wrote and can speak to.</td></tr>
+        <tr><td>Edit the original, never regenerate</td><td>AI-generated documents kept losing my fonts, spacing, and layout. Editing a copy of the real Google Doc in place keeps the original fonts and spacing intact, and the edits stay small enough to check.</td></tr>
         <tr><td>Config separate from engine</td><td>Only the top block changes per job. The engine below it stays the same, so there's nothing to debug each time.</td></tr>
         <tr><td>Always work on a copy</td><td>The master resume is the source of truth. Every run makes a new, named copy, so mistakes are free.</td></tr>
         <tr><td>Exact-text matching</td><td>Edits target full bullet text, not line numbers. If the resume changes, a stale edit fails loudly instead of hitting the wrong line.</td></tr>
