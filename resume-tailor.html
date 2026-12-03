@@ -115,13 +115,14 @@
   <div class="proj-hero fade">
     <div class="proj-num">PROJECT 09</div>
     <h1 class="proj-title">Resume Tailor</h1>
-    <p class="proj-subtitle">A reusable Google Apps Script that turns a job description into a tailored resume in one run. Claude reads the posting and proposes edits, I approve them, and the script applies them to a fresh copy of my master resume in Google Docs. Formatting stays intact, and the original is never touched.</p>
+    <p class="proj-subtitle">A reusable Google Apps Script that tailors my resume to a job description without letting AI write a single line of it. Every sentence comes from my own master resume. Claude only suggests what to cut, what to move up, and a few word swaps. I approve each one, and the script applies them to a fresh copy in Google Docs.</p>
     <div class="proj-tags">
       <span class="proj-tag">Google Apps Script</span>
       <span class="proj-tag">Google Docs API</span>
       <span class="proj-tag">Claude</span>
       <span class="proj-tag">Automation</span>
       <span class="proj-tag">Human-in-the-Loop</span>
+      <span class="proj-tag">No AI-Written Content</span>
     </div>
     <a href="#the-script" class="proj-cta">See the script ↓</a>
   </div>
@@ -146,16 +147,17 @@
 
   <div class="content-section fade d2">
     <div class="sec-label">Context</div>
-    <h2 class="sec-heading">Tailoring shouldn't mean reformatting</h2>
-    <p class="content-p">Every application deserves a resume that speaks the role's language. But editing a carefully formatted Google Doc by hand for every posting is slow, and it's easy to break spacing, bullets, or fonts along the way.</p>
-    <p class="content-p">I wanted to separate the <strong>judgment</strong> (what to cut, what to reword, what to lead with) from the <strong>mechanics</strong> (making those changes cleanly). Claude helps with the first. This script handles the second.</p>
+    <h2 class="sec-heading">Tailored, but never AI-written</h2>
+    <p class="content-p">Every application deserves a resume that speaks the role's language. The easy shortcut is to let an LLM rewrite your bullets for each posting, and the result is a resume that reads like everyone else's: inflated verbs, generic claims, and lines you'd struggle to defend in an interview.</p>
+    <p class="content-p">I made the opposite call on purpose. <strong>The AI never generates resume content.</strong> It can only curate words I already wrote: choosing which bullets stay, which lead, and where a single term should match the posting's vocabulary. Every accomplishment, number, and sentence is mine.</p>
+    <p class="content-p">That splits the work cleanly. Claude helps with the <strong>judgment</strong> about what's relevant. The script handles the <strong>mechanics</strong> of making the changes without breaking a carefully formatted Google Doc.</p>
   </div>
 
   <div class="content-section fade d3">
     <div class="sec-label">How it works</div>
     <h2 class="sec-heading">One config block per job</h2>
     <ol class="steps">
-      <li><strong>Analyze the posting.</strong> Claude compares the job description to my master resume and proposes word swaps, bullets to cut, and bullets to move up.</li>
+      <li><strong>Analyze the posting.</strong> Claude compares the job description to my master resume and proposes bullets to cut, bullets to move up, and a short list of word swaps. It doesn't draft new bullets or rewrite sentences.</li>
       <li><strong>Approve each change.</strong> Every suggestion is an accept-or-reject decision, so nothing lands without my sign-off.</li>
       <li><strong>Generate the config.</strong> The approved changes become a single <code>CONFIG</code> block that gets pasted over the previous one.</li>
       <li><strong>Run once.</strong> The script copies the master doc, applies swaps through the Docs API, deletes and reorders bullets with DocumentApp, and optionally strips the portfolio line.</li>
@@ -165,15 +167,16 @@
 
   <div class="content-section fade d3">
     <div class="sec-label">Design Decisions</div>
-    <h2 class="sec-heading">Built to be boring and reliable</h2>
+    <h2 class="sec-heading">Human words, automated mechanics</h2>
     <table class="feature-table">
       <thead><tr><th>Choice</th><th>Why it matters</th></tr></thead>
       <tbody>
+        <tr><td>No AI-written content</td><td>The script has no way to add text. It can only delete, reorder, and swap exact words, so every line in the final resume is one I wrote and can speak to.</td></tr>
         <tr><td>Config separate from engine</td><td>Only the top block changes per job. The engine below it stays the same, so there's nothing to debug each time.</td></tr>
         <tr><td>Always work on a copy</td><td>The master resume is the source of truth. Every run makes a new, named copy, so mistakes are free.</td></tr>
         <tr><td>Exact-text matching</td><td>Edits target full bullet text, not line numbers. If the resume changes, a stale edit fails loudly instead of hitting the wrong line.</td></tr>
         <tr><td>Built-in verification</td><td>A final pass checks every requested change and flags the misses, so I review a short list instead of the whole page.</td></tr>
-        <tr><td>Human approval before code</td><td>AI suggests, I decide. The script only runs edits I've explicitly accepted.</td></tr>
+        <tr><td>Human approval on every edit</td><td>AI suggests, I decide. Even a one-word swap is an accept-or-reject choice before it reaches the config.</td></tr>
       </tbody>
     </table>
   </div>
