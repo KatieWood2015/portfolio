@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Tailor — Katie's Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --rt-blue: #2f5d8a;
+    --rt-blue-l: #e3edf7;
+    --rt-blue-d: #1f4166;
+    --rt-green: #2e8b57;
+    --code-bg: #1e2430;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; max-width: 1080px; margin: 0 auto; }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 500; color: var(--light); letter-spacing: .1em; margin-bottom: 1rem; }
+  .proj-title { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; letter-spacing: -.02em; }
+  .proj-subtitle { font-size: 1.1rem; font-weight: 300; color: var(--mid); line-height: 1.7; margin-bottom: 2rem; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag { background: var(--rt-blue-l); color: var(--rt-blue-d); font-size: .7rem; font-weight: 600; padding: .35rem .85rem; border-radius: 100px; letter-spacing: .03em; }
+  .proj-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--rt-blue); color: #fff; padding: .85rem 1.75rem; border-radius: 10px; text-decoration: none; font-size: .85rem; font-weight: 500; transition: transform .15s, box-shadow .15s; }
+  .proj-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(47,93,138,.3); }
+
+  /* hero visual: master doc -> config -> tailored copy */
+  .hero-visual { margin: 2.5rem 0 4rem; background: linear-gradient(135deg, #e3edf7 0%, #e6f3ea 100%); border-radius: 20px; padding: 3rem 2rem; display: flex; align-items: center; justify-content: center; gap: 1.75rem; flex-wrap: wrap; }
+  .doc-card { background: #fff; border-radius: 12px; width: 150px; padding: 1rem .9rem 1.1rem; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .doc-card .dc-label { font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--light); margin-bottom: .7rem; }
+  .doc-line { height: 6px; border-radius: 3px; background: #e6e6e6; margin-bottom: .45rem; }
+  .doc-line.cut { background: #f3c9c9; position: relative; }
+  .doc-line.cut::after { content: ''; position: absolute; left: -2px; right: -2px; top: 2px; height: 2px; background: #d46a6a; }
+  .doc-line.new { background: #bfe3cc; }
+  .doc-line.s { width: 60%; } .doc-line.m { width: 82%; }
+  .config-card { background: var(--code-bg); color: #cfd8e3; border-radius: 12px; padding: 1rem 1.1rem; font-family: 'JetBrains Mono', monospace; font-size: .66rem; line-height: 1.7; box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+  .config-card .k { color: #8fb8e8; } .config-card .v { color: #a5d6a7; }
+  .arrow { color: var(--rt-blue); font-size: 1.3rem; }
+
+  .content-section { margin-bottom: 4rem; }
+  .sec-label { font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--rt-blue); margin-bottom: 1.25rem; }
+  .sec-heading { font-family: 'Lora', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.25rem; line-height: 1.35; }
+  .content-p { font-size: .95rem; color: var(--mid); line-height: 1.75; margin-bottom: 1.25rem; font-weight: 300; }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+  .content-p code { font-family: 'JetBrains Mono', monospace; font-size: .82rem; background: var(--rt-blue-l); color: var(--rt-blue-d); padding: .1rem .35rem; border-radius: 4px; }
+
+  .steps { list-style: none; counter-reset: step; margin-top: 1.5rem; display: grid; gap: 1rem; }
+  .steps li { counter-increment: step; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem 1.1rem 3.5rem; position: relative; font-size: .9rem; color: var(--mid); font-weight: 300; line-height: 1.65; }
+  .steps li::before { content: counter(step); position: absolute; left: 1.2rem; top: 1.05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--rt-blue); color: #fff; font-size: .75rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .steps li strong { color: var(--ink); font-weight: 500; }
+
+  .feature-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: .88rem; }
+  .feature-table thead th { text-align: left; font-weight: 600; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--light); border-bottom: 1.5px solid var(--border); padding: .5rem .75rem .75rem; }
+  .feature-table tbody tr { border-bottom: 1px solid var(--border); }
+  .feature-table tbody tr:last-child { border-bottom: none; }
+  .feature-table td { padding: 1rem .75rem; vertical-align: top; line-height: 1.6; }
+  .feature-table td:first-child { font-weight: 600; color: var(--ink); width: 34%; }
+  .feature-table td:last-child { color: var(--mid); font-weight: 300; }
+
+  .code-block { position: relative; background: var(--code-bg); border-radius: 14px; margin-top: 1.5rem; box-shadow: 0 8px 40px rgba(0,0,0,.12); overflow: hidden; }
+  .code-head { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1.1rem; border-bottom: 1px solid #2c3444; }
+  .code-file { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: #8b97a8; }
+  .copy-btn { font-family: 'DM Sans', sans-serif; font-size: .75rem; font-weight: 500; color: #cfd8e3; background: #2c3444; border: none; border-radius: 6px; padding: .35rem .8rem; cursor: pointer; transition: background .15s; }
+  .copy-btn:hover { background: #3a4458; }
+  .code-block pre { margin: 0; padding: 1.25rem 1.25rem 1.5rem; max-height: 560px; overflow: auto; }
+  .code-block code { font-family: 'JetBrains Mono', monospace; font-size: .76rem; line-height: 1.65; color: #d6dde6; white-space: pre; }
+
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 2.5rem 0; margin-top: 2rem; border-top: 1px solid var(--border); }
+  .ft-l { font-size: .8rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .8rem; color: var(--light); text-decoration: none; transition: color .15s; }
+  .ft-r a:hover { color: var(--ink); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .4s; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+    .hero-visual { padding: 2rem 1rem; gap: 1rem; flex-direction: column; }
+    .arrow { transform: rotate(90deg); }
+    .feature-table td:first-child { width: 42%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 09</div>
+    <h1 class="proj-title">Resume Tailor</h1>
+    <p class="proj-subtitle">A reusable Google Apps Script that turns a job description into a tailored resume in one run. Claude reads the posting and proposes edits, I approve them, and the script applies them to a fresh copy of my master resume in Google Docs. Formatting stays intact, and the original is never touched.</p>
+    <div class="proj-tags">
+      <span class="proj-tag">Google Apps Script</span>
+      <span class="proj-tag">Google Docs API</span>
+      <span class="proj-tag">Claude</span>
+      <span class="proj-tag">Automation</span>
+      <span class="proj-tag">Human-in-the-Loop</span>
+    </div>
+    <a href="#the-script" class="proj-cta">See the script ↓</a>
+  </div>
+
+  <div class="hero-visual fade d1" aria-hidden="true">
+    <div class="doc-card">
+      <div class="dc-label">Master resume</div>
+      <div class="doc-line"></div><div class="doc-line m"></div><div class="doc-line"></div><div class="doc-line s"></div><div class="doc-line m"></div><div class="doc-line"></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="config-card">
+      <div><span class="k">wordSwaps</span>: [ <span class="v">…</span> ]</div>
+      <div><span class="k">bulletsToDelete</span>: [ <span class="v">…</span> ]</div>
+      <div><span class="k">bulletReorders</span>: [ <span class="v">…</span> ]</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="doc-card">
+      <div class="dc-label">Tailored copy</div>
+      <div class="doc-line"></div><div class="doc-line new m"></div><div class="doc-line cut"></div><div class="doc-line s"></div><div class="doc-line new"></div><div class="doc-line m"></div>
+    </div>
+  </div>
+
+  <div class="content-section fade d2">
+    <div class="sec-label">Context</div>
+    <h2 class="sec-heading">Tailoring shouldn't mean reformatting</h2>
+    <p class="content-p">Every application deserves a resume that speaks the role's language. But editing a carefully formatted Google Doc by hand for every posting is slow, and it's easy to break spacing, bullets, or fonts along the way.</p>
+    <p class="content-p">I wanted to separate the <strong>judgment</strong> (what to cut, what to reword, what to lead with) from the <strong>mechanics</strong> (making those changes cleanly). Claude helps with the first. This script handles the second.</p>
+  </div>
+
+  <div class="content-section fade d3">
+    <div class="sec-label">How it works</div>
+    <h2 class="sec-heading">One config block per job</h2>
+    <ol class="steps">
+      <li><strong>Analyze the posting.</strong> Claude compares the job description to my master resume and proposes word swaps, bullets to cut, and bullets to move up.</li>
+      <li><strong>Approve each change.</strong> Every suggestion is an accept-or-reject decision, so nothing lands without my sign-off.</li>
+      <li><strong>Generate the config.</strong> The approved changes become a single <code>CONFIG</code> block that gets pasted over the previous one.</li>
+      <li><strong>Run once.</strong> The script copies the master doc, applies swaps through the Docs API, deletes and reorders bullets with DocumentApp, and optionally strips the portfolio line.</li>
+      <li><strong>Verify automatically.</strong> It re-reads the finished copy and logs anything that didn't land, like a swap that missed or a bullet that's still there.</li>
+    </ol>
+  </div>
+
+  <div class="content-section fade d3">
+    <div class="sec-label">Design Decisions</div>
+    <h2 class="sec-heading">Built to be boring and reliable</h2>
+    <table class="feature-table">
+      <thead><tr><th>Choice</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Config separate from engine</td><td>Only the top block changes per job. The engine below it stays the same, so there's nothing to debug each time.</td></tr>
+        <tr><td>Always work on a copy</td><td>The master resume is the source of truth. Every run makes a new, named copy, so mistakes are free.</td></tr>
+        <tr><td>Exact-text matching</td><td>Edits target full bullet text, not line numbers. If the resume changes, a stale edit fails loudly instead of hitting the wrong line.</td></tr>
+        <tr><td>Built-in verification</td><td>A final pass checks every requested change and flags the misses, so I review a short list instead of the whole page.</td></tr>
+        <tr><td>Human approval before code</td><td>AI suggests, I decide. The script only runs edits I've explicitly accepted.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-section fade d4" id="the-script">
+    <div class="sec-label">The Script</div>
+    <h2 class="sec-heading">Copy it and make it yours</h2>
+    <p class="content-p">To set it up, create a new project at script.google.com, add the <strong>Google Docs API</strong> under Services, paste the script, and set <code>SOURCE_DOC_ID</code> to your master resume's Doc ID. Then run <code>tailorResume</code>. The <code>removePortfolio_</code> step matches text on my own resume, so adjust or turn it off for yours.</p>
+    <div class="code-block">
+      <div class="code-head">
+        <span class="code-file">resume-tailor.gs</span>
+        <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+      </div>
+      <pre><code id="script-code">/**
+ * ============================================================
+ * RESUME TAILOR — Reusable Google Apps Script
+ * ============================================================
+ * 
+ * SETUP (first time only):
+ * 1. Go to https://script.google.com → New Project
+ * 2. Left sidebar → Services (+) → add "Google Docs API" → Add
+ * 3. Paste this entire script
+ * 4. Click Run → tailorResume → Authorize when prompted
+ *
+ * For each new job: Claude gives you a new CONFIG block.
+ * Paste it over the old one, run again.
+ * ============================================================
+ */
+
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  CONFIG — Replace this section for each new job posting     ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+var CONFIG = {
+
+  docName: "Acme Corp - Product Growth Resume",
+
+  wordSwaps: [
+    { find: "tiger team", replace: "cross-functional team" },
+    { find: "scoped problem area", replace: "scoped problem space" },
+  ],
+
+  bulletsToDelete: [
+    "Full text of a bullet that isn't relevant to this role",
+  ],
+
+  bulletReorders: [
+    { marker: "Start of the bullet to move", moveAfterMarker: "Start of the bullet it should follow" }
+  ],
+
+  removePortfolio: false,
+
+};
+
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  ENGINE — Don't edit below this line                        ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+var SOURCE_DOC_ID = "YOUR_MASTER_RESUME_DOC_ID";
+
+function tailorResume() {
+  var sourceFile = DriveApp.getFileById(SOURCE_DOC_ID);
+  var copy = sourceFile.makeCopy(CONFIG.docName);
+  var docId = copy.getId();
+  Logger.log("Created: " + copy.getUrl());
+  
+  // Step 1: Word swaps via Docs API
+  if (CONFIG.wordSwaps &amp;&amp; CONFIG.wordSwaps.length &gt; 0) {
+    var swapReqs = CONFIG.wordSwaps.map(function(s) {
+      return { replaceAllText: { containsText: { text: s.find, matchCase: true }, replaceText: s.replace } };
+    });
+    Docs.Documents.batchUpdate({ requests: swapReqs }, docId);
+    Logger.log("Word swaps: " + CONFIG.wordSwaps.length + " applied");
+  }
+  
+  // Step 2: Delete bullets via DocumentApp
+  if (CONFIG.bulletsToDelete &amp;&amp; CONFIG.bulletsToDelete.length &gt; 0) {
+    deleteBullets_(docId, CONFIG.bulletsToDelete);
+  }
+  
+  // Step 3: Reorder bullets via DocumentApp
+  if (CONFIG.bulletReorders &amp;&amp; CONFIG.bulletReorders.length &gt; 0) {
+    reorderBullets_(docId, CONFIG.bulletReorders);
+  }
+  
+  // Step 4: Remove portfolio via Docs API
+  if (CONFIG.removePortfolio) {
+    removePortfolio_(docId);
+  }
+  
+  // Step 5: Verify everything worked
+  Logger.log("");
+  Logger.log("=== VERIFICATION ===");
+  verify_(docId);
+  
+  Logger.log("");
+  Logger.log("=== DONE ===");
+  Logger.log("Open: " + copy.getUrl());
+  Logger.log("Delete any flagged orphan lines, then File &gt; Download &gt; PDF");
+}
+
+function deleteBullets_(docId, fullTexts) {
+  var doc = DocumentApp.openById(docId);
+  var body = doc.getBody();
+  var deleted = 0;
+  
+  for (var i = 0; i &lt; fullTexts.length; i++) {
+    var searchResult = body.findText(escapeRegex_(fullTexts[i]));
+    if (searchResult) {
+      var element = searchResult.getElement();
+      var para = element;
+      while (para &amp;&amp; para.getType() !== DocumentApp.ElementType.PARAGRAPH &amp;&amp; 
+             para.getType() !== DocumentApp.ElementType.LIST_ITEM) {
+        para = para.getParent();
+      }
+      if (para) {
+        var parent = para.getParent();
+        if (parent) {
+          parent.removeChild(para);
+          deleted++;
+          Logger.log("  Deleted: " + fullTexts[i].substring(0, 60) + "...");
+        }
+      }
+    } else {
+      Logger.log("  NOT FOUND: " + fullTexts[i].substring(0, 60) + "...");
+    }
+  }
+  
+  doc.saveAndClose();
+  Logger.log("Deleted " + deleted + " paragraphs");
+}
+
+function reorderBullets_(docId, reorders) {
+  var doc = DocumentApp.openById(docId);
+  var body = doc.getBody();
+  
+  for (var i = 0; i &lt; reorders.length; i++) {
+    var r = reorders[i];
+    
+    var moveResult = body.findText(escapeRegex_(r.marker));
+    if (!moveResult) {
+      Logger.log("  Reorder: could not find '" + r.marker.substring(0, 40) + "'");
+      continue;
+    }
+    var movePara = moveResult.getElement();
+    while (movePara &amp;&amp; movePara.getType() !== DocumentApp.ElementType.PARAGRAPH &amp;&amp; 
+           movePara.getType() !== DocumentApp.ElementType.LIST_ITEM) {
+      movePara = movePara.getParent();
+    }
+    
+    var afterResult = body.findText(escapeRegex_(r.moveAfterMarker));
+    if (!afterResult) {
+      Logger.log("  Reorder: could not find target '" + r.moveAfterMarker.substring(0, 40) + "'");
+      continue;
+    }
+    var afterPara = afterResult.getElement();
+    while (afterPara &amp;&amp; afterPara.getType() !== DocumentApp.ElementType.PARAGRAPH &amp;&amp; 
+           afterPara.getType() !== DocumentApp.ElementType.LIST_ITEM) {
+      afterPara = afterPara.getParent();
+    }
+    
+    if (movePara &amp;&amp; afterPara) {
+      var moveText = movePara.asText().getText();
+      var parent = movePara.getParent();
+      
+      var moveIndex = -1;
+      var afterIndex = -1;
+      for (var j = 0; j &lt; parent.getNumChildren(); j++) {
+        var childText = parent.getChild(j).asText().getText();
+        if (childText.indexOf(r.marker) !== -1) moveIndex = j;
+        if (childText.indexOf(r.moveAfterMarker) !== -1) afterIndex = j;
+      }
+      
+      if (afterIndex !== -1 &amp;&amp; moveIndex !== -1 &amp;&amp; moveIndex !== afterIndex + 1) {
+        var moveAttrs = movePara.asText().getAttributes(0);
+        
+        parent.removeChild(parent.getChild(moveIndex));
+        
+        afterIndex = -1;
+        for (var j = 0; j &lt; parent.getNumChildren(); j++) {
+          if (parent.getChild(j).asText().getText().indexOf(r.moveAfterMarker) !== -1) {
+            afterIndex = j;
+            break;
+          }
+        }
+        
+        var insertIndex = afterIndex + 1;
+        var newPara = parent.insertListItem(insertIndex, moveText);
+        
+        var siblingBullet = parent.getChild(afterIndex);
+        if (siblingBullet.getType() === DocumentApp.ElementType.LIST_ITEM) {
+          var siblingListItem = siblingBullet.asListItem();
+          newPara.setGlyphType(siblingListItem.getGlyphType());
+          newPara.setNestingLevel(siblingListItem.getNestingLevel());
+          newPara.setListId(siblingListItem);
+        }
+        
+        if (moveAttrs) {
+          newPara.asText().setAttributes(moveAttrs);
+        }
+        
+        Logger.log("  Moved '" + r.marker.substring(0, 40) + "...' after '" + r.moveAfterMarker.substring(0, 40) + "...'");
+      }
+    }
+  }
+  
+  doc.saveAndClose();
+  Logger.log("Reorder complete");
+}
+
+function removePortfolio_(docId) {
+  Docs.Documents.batchUpdate({ requests: [
+    {
+      replaceAllText: {
+        containsText: { text: "SQL, Python, R, Snowflake, Databricks, Tableau, Salesforce              |               ", matchCase: true },
+        replaceText: "SQL, Python, R, Snowflake, Databricks, Tableau, Salesforce"
+      }
+    },
+    {
+      replaceAllText: {
+        containsText: { text: "Portfolio:", matchCase: true },
+        replaceText: ""
+      }
+    },
+    {
+      replaceAllText: {
+        containsText: { text: " katiewood.netlify.app", matchCase: false },
+        replaceText: ""
+      }
+    }
+  ]}, docId);
+  Logger.log("Portfolio removed");
+}
+
+/**
+ * Verification: reads the final doc and checks that all changes landed correctly.
+ */
+function verify_(docId) {
+  var doc = DocumentApp.openById(docId);
+  var body = doc.getBody();
+  var fullText = body.getText();
+  var issues = [];
+  
+  // Check deleted bullets are gone
+  if (CONFIG.bulletsToDelete) {
+    for (var i = 0; i &lt; CONFIG.bulletsToDelete.length; i++) {
+      var bullet = CONFIG.bulletsToDelete[i];
+      // Check for the first 40 chars (enough to be unique)
+      var check = bullet.substring(0, 40);
+      if (fullText.indexOf(check) !== -1) {
+        issues.push("STILL PRESENT: " + check + "...");
+      }
+    }
+  }
+  
+  // Check word swaps landed (old text should be gone, new text should be present)
+  if (CONFIG.wordSwaps) {
+    for (var i = 0; i &lt; CONFIG.wordSwaps.length; i++) {
+      var swap = CONFIG.wordSwaps[i];
+      if (fullText.indexOf(swap.find) !== -1) {
+        issues.push("SWAP NOT APPLIED: \"" + swap.find + "\" still present");
+      }
+      if (fullText.indexOf(swap.replace) === -1) {
+        issues.push("SWAP MISSING: \"" + swap.replace + "\" not found");
+      }
+    }
+  }
+  
+  // Check reorder landed
+  if (CONFIG.bulletReorders) {
+    for (var i = 0; i &lt; CONFIG.bulletReorders.length; i++) {
+      var r = CONFIG.bulletReorders[i];
+      var markerPos = fullText.indexOf(r.marker);
+      var afterPos = fullText.indexOf(r.moveAfterMarker);
+      if (markerPos === -1) {
+        issues.push("REORDER: moved bullet not found: " + r.marker.substring(0, 40) + "...");
+      } else if (afterPos === -1) {
+        issues.push("REORDER: target bullet not found: " + r.moveAfterMarker.substring(0, 40) + "...");
+      } else if (markerPos &lt; afterPos) {
+        issues.push("REORDER: \"" + r.marker.substring(0, 30) + "...\" appears BEFORE \"" + r.moveAfterMarker.substring(0, 30) + "...\" — should be after");
+      }
+    }
+  }
+  
+  // Check portfolio removed
+  if (CONFIG.removePortfolio) {
+    if (fullText.indexOf("katiewood.netlify.app") !== -1) {
+      issues.push("PORTFOLIO: link still present");
+    }
+    if (fullText.indexOf("Portfolio:") !== -1) {
+      issues.push("PORTFOLIO: 'Portfolio:' text still present");
+    }
+  }
+  
+  // Report
+  if (issues.length === 0) {
+    Logger.log("✓ All changes verified successfully!");
+  } else {
+    Logger.log("⚠ Found " + issues.length + " issue(s):");
+    for (var i = 0; i &lt; issues.length; i++) {
+      Logger.log("  • " + issues[i]);
+    }
+  }
+  
+  doc.saveAndClose();
+}
+
+function escapeRegex_(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&amp;');
+}
+</code></pre>
+    </div>
+  </div>
+
+</div>
+
+<div class="wrap">
+  <footer>
+    <span class="ft-l">© 2025 Katie Wood</span>
+    <div class="ft-r">
+      <a href="https://www.linkedin.com/in/katiewood2015/" target="_blank">LinkedIn ↗</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var btn = this;
+    var text = document.getElementById('script-code').textContent;
+    var done = function () { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+
+</body>
+</html>
