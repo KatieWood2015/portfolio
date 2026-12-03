@@ -244,6 +244,23 @@
   .next-card-title { font-size: .88rem; font-weight: 600; margin-bottom: .5rem; }
   .next-card-text { font-size: .82rem; font-weight: 300; color: var(--mid); line-height: 1.65; }
 
+
+  /* ── WHAT IT BECAME ── */
+  .shipped-badge { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.6rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; background:var(--lime-l); color:var(--lime-d); padding:.2rem .55rem; border-radius:100px; margin-left:.4rem; vertical-align:middle; }
+  .became { background:var(--or-dark); border-radius:16px; padding:2.5rem; color:#fff; margin-top:2rem; }
+  .became-kicker { font-family:'JetBrains Mono',monospace; font-size:.65rem; letter-spacing:.15em; text-transform:uppercase; color:var(--or-mid); margin-bottom:.75rem; }
+  .became-title { font-family:'Lora',serif; font-size:1.9rem; font-weight:600; margin-bottom:.5rem; }
+  .became-tag { font-family:'Lora',serif; font-style:italic; color:rgba(255,255,255,.8); font-size:1.05rem; margin-bottom:1.75rem; }
+  .became-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.75rem; }
+  .became-step { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:1.1rem 1.2rem; }
+  .became-step b { display:block; font-size:.85rem; font-weight:600; margin-bottom:.35rem; }
+  .became-step span { font-size:.8rem; font-weight:300; color:rgba(255,255,255,.75); line-height:1.6; }
+  .became-cta { display:inline-flex; align-items:center; gap:.5rem; background:#fff; color:var(--or-dark); padding:.8rem 1.5rem; border-radius:10px; text-decoration:none; font-size:.85rem; font-weight:600; transition:transform .15s; }
+  .became-cta:hover { transform:translateY(-2px); }
+  .tier-row { display:flex; gap:.6rem; flex-wrap:wrap; margin:1.25rem 0 0; }
+  .tier-pill { font-size:.75rem; border:1px solid var(--border); background:var(--white); border-radius:100px; padding:.35rem .8rem; color:var(--mid); }
+  .tier-pill strong { color:var(--ink); font-weight:600; }
+
   /* ── AI DISCLOSURE ── */
   .disclosure {
     margin-top: 3rem; padding: 1.25rem 1.5rem;
@@ -286,6 +303,8 @@
     .features-grid { grid-template-columns: 1fr 1fr; }
     .decision-row { grid-template-columns: 1fr; gap: .75rem; }
     .next-grid { grid-template-columns: 1fr; }
+    .became { padding: 1.75rem 1.25rem; }
+    .became-steps { grid-template-columns: 1fr; }
     footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
     .ft-r { flex-wrap: wrap; justify-content: center; }
   }
@@ -320,6 +339,9 @@
     </div>
     <a href="https://operationrecovery.netlify.app/" target="_blank" class="proj-cta">
       Play Operation Recovery ↗
+    </a>
+    <a href="#inside-clues" class="proj-cta" style="background:transparent;color:var(--or-dark);border:1.5px solid var(--or-dark);margin-left:.5rem;">
+      See what it became ↓
     </a>
   </div>
 
@@ -442,7 +464,7 @@
         <div class="next-card-text">Allow the recipient to write back to each puzzle's author with a reaction or memory the clue triggered — turning a one-way gift into a two-way exchange.</div>
       </div>
       <div class="next-card">
-        <div class="next-card-title">Multi-user puzzle creation</div>
+        <div class="next-card-title">Multi-user puzzle creation <span class="shipped-badge">Shipped ↓</span></div>
         <div class="next-card-text">Build a simple puzzle submission flow so any group — not just this family — can create a collaborative crossword for someone they love. Contributors fill out a form with their clues and answers; the tool handles layout and bundles everything into a shareable link.</div>
       </div>
       <div class="next-card">
@@ -453,6 +475,45 @@
         <div class="next-card-title">Per-cell state persistence</div>
         <div class="next-card-text">Save in-progress letter entries to localStorage so partially completed grids survive sessions, not just solved/unsolved state.</div>
       </div>
+    </div>
+  </div>
+
+  <!-- WHAT IT BECAME -->
+  <div class="content-section" id="inside-clues">
+    <div class="sec-label">What it became</div>
+    <h2 class="sec-heading">From one family's gift to a product anyone can give</h2>
+    <p class="content-p">The reaction to Operation Recovery made one thing clear: what made it special wasn't the crossword. It was that <strong>every clue came from someone who loved them</strong>. That's not specific to surgery recovery. It works for birthdays, retirements, anniversaries, or a friend moving away.</p>
+    <p class="content-p">So I turned the "multi-user puzzle creation" item on my roadmap into its own product, <strong>Inside Clues</strong>, and made three scoping calls up front:</p>
+    <div class="decisions-grid">
+      <div class="decision-row">
+        <div class="decision-label">Web only, no printing</div>
+        <div class="decision-text">The physical booklet was the most labor-intensive part of the original gift. Cutting it means no inventory, no shipping, and a gift that can be ready the same day.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Any occasion, not just recovery</div>
+        <div class="decision-text">The value is the group, not the moment, so the product is positioned around the people writing the clues rather than one use case.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Runs without me</div>
+        <div class="decision-text">Payment, invite links, size upgrades, and refunds are all automated. No accounts or app downloads for contributors, just one link shared by text.</div>
+      </div>
+    </div>
+    <div class="became">
+      <div class="became-kicker">Now live</div>
+      <div class="became-title">Inside Clues</div>
+      <div class="became-tag">Crosswords made by the people who know them best.</div>
+      <div class="became-steps">
+        <div class="became-step"><b>1. Start a gift</b><span>The organizer picks a group size, pays, and shares one invite link.</span></div>
+        <div class="became-step"><b>2. Everyone adds clues</b><span>Each person writes 6–12 clues only their circle would know and gets their own puzzle, generated automatically.</span></div>
+        <div class="became-step"><b>3. Send one link</b><span>The organizer previews and publishes. The recipient solves easiest to hardest, each puzzle signed by its maker.</span></div>
+      </div>
+      <a href="https://inside-clues.web.app" target="_blank" class="became-cta">Visit Inside Clues ↗</a>
+    </div>
+    <div class="tier-row">
+      <span class="tier-pill"><strong>Small</strong> · 5 people · $12</span>
+      <span class="tier-pill"><strong>Family</strong> · 10 people · $19</span>
+      <span class="tier-pill"><strong>Big crew</strong> · 20 people · $29</span>
+      <span class="tier-pill">Upgrade anytime, pay the difference</span>
     </div>
   </div>
 
