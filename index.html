@@ -240,6 +240,50 @@
   .tile-hover-overlay,
   .tile-arr { display: none; }
 
+  /* ── FEATURED: MILO ── */
+  .proj-stack { width: 100%; max-width: 770px; display: flex; flex-direction: column; gap: 3rem; }
+  .milo-feature {
+    display: grid; grid-template-columns: 148px 1fr; gap: 2rem; align-items: center;
+    background: linear-gradient(135deg, #fff1e6 0%, #ffe2d1 55%, #fbd3c4 100%);
+    border-radius: 24px; padding: 2rem 2.25rem;
+    box-shadow: 0 4px 14px rgba(140,63,31,.08), 0 1px 3px rgba(0,0,0,.04);
+  }
+  .milo-icon {
+    width: 148px; aspect-ratio: 1/1; border-radius: 22%; display: block; position: relative; overflow: hidden;
+    box-shadow: 0 4px 14px rgba(140,63,31,.22), 0 1px 3px rgba(0,0,0,.08);
+    transition: transform .2s cubic-bezier(.34,1.4,.64,1), box-shadow .22s ease;
+  }
+  .milo-icon:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 14px 34px rgba(140,63,31,.28); }
+  .milo-icon svg { width: 100%; height: 100%; display: block; }
+  .milo-icon::after { content: ''; position: absolute; inset: 0; background: linear-gradient(150deg, rgba(255,255,255,.22) 0%, transparent 55%); pointer-events: none; }
+  .milo-kicker { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .55rem; }
+  .milo-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: .6rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    color: #8c3f1f; background: rgba(255,255,255,.7); border-radius: 100px; padding: .25rem .65rem;
+  }
+  .milo-badge.new { background: #b4532f; color: #fff; }
+  .milo-title { font-family: 'Lora', serif; font-weight: 600; font-size: 1.9rem; line-height: 1.1; letter-spacing: -.01em; color: var(--ink); }
+  .milo-tagline { font-family: 'Lora', serif; font-style: italic; font-size: 1.08rem; color: #b4532f; margin: .25rem 0 .7rem; }
+  .milo-desc { font-size: .9rem; font-weight: 300; line-height: 1.65; color: #5c4a42; margin-bottom: 1.2rem; max-width: 470px; }
+  .milo-actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+  .milo-try {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: #b4532f; color: #fff; text-decoration: none;
+    padding: .78rem 1.6rem; border-radius: 100px;
+    font-size: .85rem; font-weight: 600;
+    transition: background .18s, transform .15s, box-shadow .18s;
+  }
+  .milo-try:hover { background: #8c3f1f; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(180,83,47,.3); }
+  .milo-try:focus-visible, .milo-more:focus-visible { outline: 3px solid #f2a477; outline-offset: 3px; }
+  .milo-more { font-size: .82rem; color: #8c3f1f; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
+  .milo-more .a { transition: transform .2s; display: inline-block; }
+  .milo-more:hover .a { transform: translateX(4px); }
+  .milo-attr { margin-top: 1rem; font-size: .68rem; color: #8a7066; }
+  .milo-attr a { color: #8c3f1f; text-decoration: none; border-bottom: 1px solid rgba(140,63,31,.25); }
+  .milo-attr a:hover { border-bottom-color: #8c3f1f; }
+
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
   .tile-coming-soon {
     font-family: 'JetBrains Mono', monospace;
     font-size: .75rem;
@@ -545,6 +589,12 @@
     .fs-tile-title { font-size: 1.155rem; }
     .fs-tile-sub   { font-size: .693rem; }
 
+    /* Milo featured card — stack on mobile */
+    .proj-stack { gap: 2.25rem; }
+    .milo-feature { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem 1.35rem; text-align: left; }
+    .milo-icon { width: 96px; }
+    .milo-title { font-size: 1.6rem; }
+
     /* Adventures */
     #adventures { margin-bottom: 4rem; }
     .two-col {
@@ -716,7 +766,7 @@
   <section id="projects" class="r">
     <div class="sec-top">
       <div class="sec-ttl" style="display:flex;align-items:center;gap:.55rem;">
-        Projects <span class="count-dot" id="proj-count">8/span>
+        Projects <span class="count-dot" id="proj-count">10</span>
       </div>
       <span class="sec-note">a journey of building &amp; learning</span>
     </div>
@@ -733,6 +783,40 @@
         <p class="tile-no-results" id="tile-no-results">No projects match that tag.</p>
       </div>
       <div class="proj-tiles-area">
+        <div class="proj-stack">
+        <!-- FEATURED: MILO -->
+        <article class="milo-feature" data-num="10" data-title="Milo" data-tags="ElevenLabs,Firecrawl,MCP,Voice AI,Agents,Conversational Design" aria-labelledby="milo-title">
+          <a class="milo-icon" href="milo.html" aria-label="Read about Milo">
+            <svg viewBox="0 0 148 148" aria-hidden="true">
+              <defs>
+                <linearGradient id="miloBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffbe94"/>
+                  <stop offset="1" stop-color="#e0703f"/>
+                </linearGradient>
+              </defs>
+              <rect width="148" height="148" fill="url(#miloBg)"/>
+              <path d="M40 46h68a14 14 0 0 1 14 14v28a14 14 0 0 1-14 14H72l-18 14v-14H40a14 14 0 0 1-14-14V60a14 14 0 0 1 14-14z" fill="#fff"/>
+              <circle cx="58" cy="70" r="5.5" fill="#3a2a24"/>
+              <circle cx="90" cy="70" r="5.5" fill="#3a2a24"/>
+              <path d="M60 84q14 11 28 0" stroke="#b4532f" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M128 62q7 12 0 24M134 54q12 20 0 40" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".85"/>
+            </svg>
+          </a>
+          <div class="milo-body">
+            <div class="milo-kicker">
+              <span class="milo-badge new">New</span>
+              <span class="milo-badge">AI-powered prototype</span>
+            </div>
+            <h3 class="milo-title" id="milo-title">Milo</h3>
+            <p class="milo-tagline">A helping voice when your hands are full.</p>
+            <p class="milo-desc">Share a recipe, assembly manual, or how-to guide, and Milo talks you through it one step at a time, at your pace, answering questions along the way.</p>
+            <div class="milo-actions">
+              <a class="milo-try" href="https://elevenlabs.io/app/talk-to?agent_id=agent_5101m8x2zda9f2kb8rxr2mts396g" target="_blank" rel="noopener noreferrer">Try Milo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="milo-more" href="milo.html">How it works <span class="a">→</span></a>
+            </div>
+            <p class="milo-attr">Built with <a href="https://elevenlabs.io/agents" target="_blank" rel="noopener noreferrer">ElevenLabs Agents</a> and <a href="https://www.firecrawl.dev" target="_blank" rel="noopener noreferrer">Firecrawl MCP</a></p>
+          </div>
+        </article>
         <div class="tiles">
       <div class="tile" data-num="07" data-title="The AI Efficiency Trap" data-tags="Field Study,Primary Research,AI Strategy" data-desc="Interviews with operators, founders, and product leaders across 14 companies reveal why the AI industry's bet on efficiency is a strategic trap — and what builders must do before the window closes." data-href="ai-efficiency-trap.html">
         <a class="tile-icon fs-tile-wrap" href="ai-efficiency-trap.html" style="background:#ede8e0;display:flex;flex-direction:column;justify-content:center;text-decoration:none;box-sizing:border-box;">
@@ -798,6 +882,7 @@
         <div class="tile-label">Resume Tailor</div>
       </div>
     </div>
+        </div><!-- /proj-stack -->
       </div><!-- /proj-tiles-area -->
     </div><!-- /projects-body -->
   </section>
@@ -1336,7 +1421,7 @@
   } catch(e) {
     document.querySelectorAll('.r').forEach(el=>{ el.style.opacity='1'; el.style.transform='none'; });
   }
-  var _allTiles = document.querySelectorAll('.tiles .tile');
+  var _allTiles = document.querySelectorAll('.milo-feature, .tiles .tile');
   var _projCount = document.getElementById('proj-count');
   if (_projCount) _projCount.textContent = _allTiles.length;
 

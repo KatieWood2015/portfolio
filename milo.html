@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milo — Katie's Portfolio</title>
+<meta name="description" content="Milo is a hands-free AI companion that talks you through recipes, assembly manuals, and how-to guides one step at a time.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --mid: #6b6b6b;
+    --light: #a0a0a0;
+    --border: #e8e8e8;
+    --bg: #fafaf8;
+    --white: #ffffff;
+    --milo: #b4532f;
+    --milo-l: #fdebdf;
+    --milo-xl: #fff6ef;
+    --milo-d: #8c3f1f;
+    --milo-soft: #f2a477;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 3rem; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; max-width: 1080px; margin: 0 auto; }
+  nav a { text-decoration: none; color: var(--mid); font-size: .85rem; transition: color .15s; }
+  nav a:hover { color: var(--ink); }
+  .logo { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--ink) !important; }
+  .back-link { display: flex; align-items: center; gap: .4rem; }
+  .back-link .arr { transition: transform .2s; display: inline-block; }
+  .back-link:hover .arr { transform: translateX(-4px); }
+
+  .proj-hero { padding: 4rem 0 3rem; }
+  .proj-num { font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 500; color: var(--light); letter-spacing: .1em; margin-bottom: 1rem; }
+  .proj-title { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.2; margin-bottom: .5rem; letter-spacing: -.02em; }
+  .proj-tagline { font-family: 'Lora', serif; font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.4rem); color: var(--milo); margin-bottom: 1.25rem; }
+  .proj-subtitle { font-size: 1.1rem; font-weight: 300; color: var(--mid); line-height: 1.7; margin-bottom: 2rem; max-width: 720px; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .proj-tag { background: var(--milo-l); color: var(--milo-d); font-size: .7rem; font-weight: 600; padding: .35rem .85rem; border-radius: 100px; letter-spacing: .03em; }
+  .cta-row { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+  .proj-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--milo); color: #fff; padding: .95rem 2rem; border-radius: 100px; text-decoration: none; font-size: .92rem; font-weight: 600; transition: transform .15s, box-shadow .15s, background .15s; }
+  .proj-cta:hover { background: var(--milo-d); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(180,83,47,.3); }
+  .proj-cta:focus-visible { outline: 3px solid var(--milo-soft); outline-offset: 3px; }
+  .cta-note { font-size: .78rem; color: var(--light); max-width: 340px; line-height: 1.5; }
+
+  .proto-pill { display: inline-flex; align-items: center; gap: .4rem; font-family: 'JetBrains Mono', monospace; font-size: .62rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--milo-d); background: var(--milo-l); border-radius: 100px; padding: .3rem .75rem; margin-bottom: 1rem; }
+  .proto-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--milo); }
+
+  /* hero visual: illustrative exchange */
+  .hero-visual { margin: 2.5rem 0 4rem; background: linear-gradient(135deg, #fff1e6 0%, #ffe2d1 55%, #fbd3c4 100%); border-radius: 20px; padding: 3rem 2rem 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .convo { display: flex; flex-direction: column; gap: .75rem; width: 100%; max-width: 520px; }
+  .bubble { max-width: 82%; padding: .8rem 1.1rem; border-radius: 18px; font-size: .9rem; line-height: 1.55; box-shadow: 0 3px 14px rgba(140,63,31,.08); }
+  .bubble.you { align-self: flex-end; background: #fff; color: var(--ink); border-bottom-right-radius: 6px; }
+  .bubble.milo { align-self: flex-start; background: var(--milo); color: #fff; border-bottom-left-radius: 6px; }
+  .bubble .who { display: block; font-family: 'JetBrains Mono', monospace; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: .2rem; }
+  .visual-caption { font-size: .72rem; color: var(--milo-d); opacity: .75; font-style: italic; }
+
+  .content-section { margin-bottom: 4rem; }
+  .sec-label { font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--milo); margin-bottom: 1.25rem; }
+  .sec-heading { font-family: 'Lora', serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.25rem; line-height: 1.35; }
+  .content-p { font-size: .95rem; color: var(--mid); line-height: 1.75; margin-bottom: 1.25rem; font-weight: 300; max-width: 760px; }
+  .content-p strong { font-weight: 500; color: var(--ink); }
+
+  .steps { list-style: none; counter-reset: step; margin-top: 1.5rem; display: grid; gap: 1rem; }
+  .steps li { counter-increment: step; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem 1.1rem 3.5rem; position: relative; font-size: .9rem; color: var(--mid); font-weight: 300; line-height: 1.65; }
+  .steps li::before { content: counter(step); position: absolute; left: 1.2rem; top: 1.05rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--milo); color: #fff; font-size: .75rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .steps li strong { color: var(--ink); font-weight: 500; }
+
+  .feature-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: .88rem; }
+  .feature-table thead th { text-align: left; font-weight: 600; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--light); border-bottom: 1.5px solid var(--border); padding: .5rem .75rem .75rem; }
+  .feature-table tbody tr { border-bottom: 1px solid var(--border); }
+  .feature-table tbody tr:last-child { border-bottom: none; }
+  .feature-table td { padding: 1rem .75rem; vertical-align: top; line-height: 1.6; }
+  .feature-table td:first-child { font-weight: 600; color: var(--ink); width: 34%; }
+  .feature-table td:last-child { color: var(--mid); font-weight: 300; }
+
+  .built-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+  .built-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem 1.5rem; transition: border-color .15s, transform .15s; }
+  .built-card:hover { border-color: var(--milo-soft); transform: translateY(-2px); }
+  .built-name { font-size: .95rem; font-weight: 600; margin-bottom: .4rem; }
+  .built-name a { color: var(--ink); text-decoration: none; }
+  .built-name a:hover { color: var(--milo); }
+  .built-text { font-size: .85rem; font-weight: 300; color: var(--mid); line-height: 1.65; }
+
+  .decisions { margin-top: 1.5rem; }
+  .decision-row { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--border); }
+  .decision-row:last-child { border-bottom: none; }
+  .decision-label { font-size: .88rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
+  .decision-text { font-size: .9rem; font-weight: 300; color: var(--mid); line-height: 1.75; }
+
+  .prototype-note { background: var(--milo-xl); border: 1px solid var(--milo-l); border-left: 4px solid var(--milo); border-radius: 12px; padding: 1.25rem 1.5rem; font-size: .88rem; color: var(--mid); line-height: 1.7; font-weight: 300; }
+  .prototype-note strong { color: var(--ink); font-weight: 600; }
+
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 2.5rem 0; margin-top: 2rem; border-top: 1px solid var(--border); }
+  .ft-l { font-size: .8rem; color: var(--light); }
+  .ft-r { display: flex; gap: 1.5rem; }
+  .ft-r a { font-size: .8rem; color: var(--light); text-decoration: none; transition: color .15s; }
+  .ft-r a:hover { color: var(--ink); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .fade { animation: fadeUp .6s ease both; }
+  .d1 { animation-delay: .1s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .4s; }
+  @media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; max-width: 100%; }
+    .proj-hero { padding: 2.5rem 0 2rem; }
+    .proj-subtitle { font-size: 1rem; }
+    .hero-visual { padding: 2rem 1rem 1.5rem; }
+    .bubble { max-width: 92%; font-size: .85rem; }
+    .built-grid { grid-template-columns: 1fr; }
+    .decision-row { grid-template-columns: 1fr; gap: .5rem; }
+    .feature-table td:first-child { width: 42%; }
+    footer { flex-direction: column; gap: .75rem; text-align: center; padding: 2rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Katie</a>
+  <a href="index.html" class="back-link"><span class="arr">←</span> Back to portfolio</a>
+</nav>
+
+<div class="wrap">
+
+  <div class="proj-hero fade">
+    <div class="proj-num">PROJECT 10</div>
+    <div class="proto-pill">AI-powered prototype</div>
+    <h1 class="proj-title">Milo</h1>
+    <p class="proj-tagline">A helping voice when your hands are full.</p>
+    <p class="proj-subtitle">Milo is a hands-free AI companion for physical tasks. Share a recipe, a furniture assembly manual, or a how-to guide, and Milo talks you through it one step at a time, so your eyes can stay on the work instead of the page.</p>
+    <div class="proj-tags">
+      <span class="proj-tag">ElevenLabs Agents</span>
+      <span class="proj-tag">Firecrawl MCP</span>
+      <span class="proj-tag">Voice AI</span>
+      <span class="proj-tag">Conversational Design</span>
+    </div>
+    <div class="cta-row">
+      <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_5101m8x2zda9f2kb8rxr2mts396g" target="_blank" rel="noopener noreferrer" class="proj-cta">Try Milo ↗</a>
+      <span class="cta-note">Opens Milo on ElevenLabs in a new tab. Talk or type, and have a public link to some instructions handy.</span>
+    </div>
+  </div>
+
+  <div class="hero-visual fade d1">
+    <div class="convo" aria-label="Illustrative conversation with Milo">
+      <div class="bubble you"><span class="who">You</span>Here's the recipe I'm making. Can you walk me through it?</div>
+      <div class="bubble milo"><span class="who">Milo</span>Happy to. First, preheat the oven to 400°F. Let me know when you're ready for the next step.</div>
+      <div class="bubble you"><span class="who">You</span>Ready. Wait, how much garlic was it?</div>
+      <div class="bubble milo"><span class="who">Milo</span>Three cloves, minced. That's step two, so go ahead whenever you're set.</div>
+    </div>
+    <div class="visual-caption">Illustrative example, not a recorded session.</div>
+  </div>
+
+  <div class="content-section fade d2">
+    <div class="sec-label">The problem</div>
+    <h2 class="sec-heading">Written instructions assume your hands are free</h2>
+    <p class="content-p">Halfway through a recipe or a bookshelf, they rarely are. You're tapping a phone with a floury knuckle, scrolling back to find your place, or rereading a step to check a measurement. The instructions are fine. <strong>The interface is the problem.</strong></p>
+    <p class="content-p">Voice AI makes a different interface possible: one that keeps your place, moves at your speed, and answers the question you have right now. That makes these tasks more intuitive, more interactive, and more accessible to people for whom a screen is a barrier.</p>
+  </div>
+
+  <div class="content-section fade d3">
+    <div class="sec-label">How it works</div>
+    <h2 class="sec-heading">Share a link, then just talk</h2>
+    <ol class="steps">
+      <li><strong>Share the instructions.</strong> Give Milo a public link to a recipe, an assembly manual, or a how-to guide.</li>
+      <li><strong>Milo reads the page.</strong> Firecrawl's MCP integration pulls the content from the URL, so Milo works from the instructions you chose.</li>
+      <li><strong>Go one step at a time.</strong> Milo walks you through the task conversationally, by voice or by text.</li>
+      <li><strong>Set the pace.</strong> Ask a follow-up, have Milo repeat something, or take a break. Milo keeps track of where you are.</li>
+    </ol>
+  </div>
+
+  <div class="content-section">
+    <div class="sec-label">What Milo does</div>
+    <h2 class="sec-heading">Designed around the moment you're stuck</h2>
+    <table class="feature-table">
+      <thead><tr><th>Capability</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Reads instructions from public URLs</td><td>Starts from the source you already have, with no copying or reformatting.</td></tr>
+        <tr><td>Step-by-step guidance</td><td>One step at a time is easier to follow than a wall of text when you're mid-task.</td></tr>
+        <tr><td>Adapts to your pace</td><td>Moves on when you say you're ready, not on a timer.</td></tr>
+        <tr><td>Answers follow-up questions</td><td>Clarifies a measurement or a term without losing your place.</td></tr>
+        <tr><td>Tracks your progress</td><td>Remembers which step you're on for the rest of the conversation.</td></tr>
+        <tr><td>Voice and text</td><td>Talk when your hands are busy; type when that's easier.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="content-section">
+    <div class="sec-label">Design decisions</div>
+    <h2 class="sec-heading">What shaped the build</h2>
+    <div class="decisions">
+      <div class="decision-row">
+        <div class="decision-label">MCP over a custom webhook</div>
+        <div class="decision-text">I first connected Firecrawl through a webhook tool but kept hitting API failures. Moving to Firecrawl's MCP integration removed that custom layer and gave Milo a more dependable way to read pages.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Guardrails from the start</div>
+        <div class="decision-text">I enabled ElevenLabs' native safeguards for content moderation, prompt injection, and conversational focus, alongside task-specific instructions that keep Milo grounded in the original recipe or manual.</div>
+      </div>
+      <div class="decision-row">
+        <div class="decision-label">Feedback built into the platform</div>
+        <div class="decision-text">ElevenLabs natively evaluates each conversation, which gives me a feedback loop on how Milo is doing without building my own evaluation tooling.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="sec-label">What's next</div>
+    <h2 class="sec-heading">Matching the cook's pace</h2>
+    <p class="content-p">The first thing I'm improving is timing. A good helper waits until you're ready and speaks up only when it helps. Milo still sometimes jumps in too often, so the next iteration focuses on following the user's rhythm rather than setting it.</p>
+  </div>
+
+  <div class="content-section">
+    <div class="sec-label">Built with</div>
+    <h2 class="sec-heading">Two tools, one conversation</h2>
+    <div class="built-grid">
+      <div class="built-card">
+        <div class="built-name"><a href="https://elevenlabs.io/agents" target="_blank" rel="noopener noreferrer">ElevenLabs Agents ↗</a></div>
+        <div class="built-text">Powers Milo's voice and text conversation, and hosts the agent experience you open with "Try Milo."</div>
+      </div>
+      <div class="built-card">
+        <div class="built-name"><a href="https://www.firecrawl.dev" target="_blank" rel="noopener noreferrer">Firecrawl MCP ↗</a></div>
+        <div class="built-text">Lets Milo read the instructions on a public web page, so the guidance is grounded in the source you shared.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="prototype-note">
+      <strong>Milo is an AI-powered prototype.</strong> It can misread a page or make mistakes, so check anything safety-critical, like oven temperatures or power-tool steps, against the original instructions.
+    </div>
+  </div>
+
+</div>
+
+<div class="wrap">
+  <footer>
+    <span class="ft-l">© 2025 Katie Wood</span>
+    <div class="ft-r">
+      <a href="https://www.linkedin.com/in/katiewood2015/" target="_blank">LinkedIn ↗</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

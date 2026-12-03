@@ -6,6 +6,7 @@ Source for **[katiewood.netlify.app](https://katiewood.netlify.app)**: a static 
 
 | Project | What it is |
 |---------|------------|
+| [Milo](https://katiewood.netlify.app/milo) | Hands-free voice companion that guides you through instructions step by step (ElevenLabs Agents + Firecrawl MCP) · AI prototype |
 | [Altar Ego](https://katiewood.netlify.app/altar-ego) | Email-based wedding vendor agent (Apps Script + Claude API) · [code](https://github.com/KatieWood2015/altar-ego) |
 | [Launchpad](https://katiewood.netlify.app/launchpad) | Daily AI job-search assistant (Next.js + Claude API) · [code](https://github.com/KatieWood2015/launchpad) |
 | [The Love Ledger](https://katiewood.netlify.app/love-ledger) | Gamified shared to-do list for couples (React + Firebase) · [code](https://github.com/KatieWood2015/love-ledger) |
