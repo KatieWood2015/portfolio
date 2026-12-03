@@ -122,7 +122,7 @@
       <span class="proj-tag">Claude</span>
       <span class="proj-tag">Automation</span>
       <span class="proj-tag">Human-in-the-Loop</span>
-      <span class="proj-tag">No AI-Written Content</span>
+      <span class="proj-tag">Human-Authored</span>
     </div>
     <a href="#the-script" class="proj-cta">See the script ↓</a>
   </div>
@@ -148,8 +148,8 @@
   <div class="content-section fade d2">
     <div class="sec-label">Context</div>
     <h2 class="sec-heading">Tailored, but never AI-written</h2>
-    <p class="content-p">Every application deserves a resume that speaks the role's language. The easy shortcut is to let an LLM rewrite your bullets for each posting, and the result is a resume that reads like everyone else's: inflated verbs, generic claims, and lines you'd struggle to defend in an interview.</p>
-    <p class="content-p">I made the opposite call on purpose. <strong>The AI never generates resume content.</strong> It can only curate words I already wrote: choosing which bullets stay, which lead, and where a single term should match the posting's vocabulary. Every accomplishment, number, and sentence is mine.</p>
+    <p class="content-p">Every application deserves a resume that speaks the role's language. AI is great at spotting what's relevant to a role. But when it rewrites the bullets too, the resume stops sounding like the person and starts sounding like everyone else.</p>
+    <p class="content-p">So I drew a deliberate line. <strong>The AI never writes resume content.</strong> It curates words I already wrote: choosing which bullets stay, which lead, and where a single term should match the posting's vocabulary. Every accomplishment, number, and sentence is mine.</p>
     <p class="content-p">That splits the work cleanly. Claude helps with the <strong>judgment</strong> about what's relevant. The script handles the <strong>mechanics</strong> of making the changes without breaking a carefully formatted Google Doc.</p>
   </div>
 
@@ -157,7 +157,7 @@
     <div class="sec-label">How it works</div>
     <h2 class="sec-heading">One config block per job</h2>
     <ol class="steps">
-      <li><strong>Analyze the posting.</strong> Claude compares the job description to my master resume and proposes bullets to cut, bullets to move up, and a short list of word swaps. It doesn't draft new bullets or rewrite sentences.</li>
+      <li><strong>Analyze the posting.</strong> Claude compares the job description to my master resume and proposes bullets to cut, bullets to move up, and a short list of word swaps.</li>
       <li><strong>Approve each change.</strong> Every suggestion is an accept-or-reject decision, so nothing lands without my sign-off.</li>
       <li><strong>Generate the config.</strong> The approved changes become a single <code>CONFIG</code> block that gets pasted over the previous one.</li>
       <li><strong>Run once.</strong> The script copies the master doc, applies swaps through the Docs API, deletes and reorders bullets with DocumentApp, and optionally strips the portfolio line.</li>
@@ -171,7 +171,7 @@
     <table class="feature-table">
       <thead><tr><th>Choice</th><th>Why it matters</th></tr></thead>
       <tbody>
-        <tr><td>No AI-written content</td><td>The script has no way to add text. It can only delete, reorder, and swap exact words, so every line in the final resume is one I wrote and can speak to.</td></tr>
+        <tr><td>Human-authored by design</td><td>The script has no way to add text. It can only delete, reorder, and swap exact words, so every line in the final resume is one I wrote and can speak to.</td></tr>
         <tr><td>Config separate from engine</td><td>Only the top block changes per job. The engine below it stays the same, so there's nothing to debug each time.</td></tr>
         <tr><td>Always work on a copy</td><td>The master resume is the source of truth. Every run makes a new, named copy, so mistakes are free.</td></tr>
         <tr><td>Exact-text matching</td><td>Edits target full bullet text, not line numbers. If the resume changes, a stale edit fails loudly instead of hitting the wrong line.</td></tr>
