@@ -599,6 +599,52 @@
     .banner { padding: 1.5rem 1.25rem; }
     .take { padding: 1rem 1rem; gap: .9rem; }
   }
+
+  /* ── ElevenLabs "Talk to AI Katie" Widget ── */
+  #ai-katie-label {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    z-index: 499;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+    padding: .38rem .9rem;
+    border-radius: 100px;
+    box-shadow: 0 2px 14px rgba(0,0,0,.2);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  #ai-katie-label svg { flex-shrink: 0; }
+
+  #ai-katie-attr {
+    position: fixed;
+    bottom: 26px;
+    right: 88px;
+    z-index: 499;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .58rem;
+    color: var(--light);
+    line-height: 1;
+  }
+  #ai-katie-attr a {
+    color: var(--light);
+    text-decoration: none;
+    transition: color .15s;
+  }
+  #ai-katie-attr a:hover { color: var(--lime-d); }
+
+  @media (max-width: 600px) {
+    #ai-katie-label { display: none; }
+    #ai-katie-attr  { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -1417,6 +1463,21 @@
   })();
 
 </script>
+
+  <!-- ── ElevenLabs "Talk to AI Katie" floating widget ── -->
+  <div id="ai-katie-label" aria-hidden="true">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z" fill="currentColor"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    Talk to AI Katie
+  </div>
+  <p id="ai-katie-attr">Powered by <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">ElevenLabs</a></p>
+  <elevenlabs-convai agent-id="agent_9001m8wpkpndefmtcfxz8h1vdp2t" avatar-orb-color-1="#93C572" avatar-orb-color-2="#5a8f3e"></elevenlabs-convai>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
 </body>
 </html>
    
